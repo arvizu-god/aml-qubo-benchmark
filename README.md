@@ -60,12 +60,6 @@ instance and no certified optimality gap can be reported.
 
 ## What is intentionally not included
 
-- **ORBIT.** The proprietary ORBIT 0.6.0 p-bit annealer (Quantum Dice,
-  Trinity Challenge 2026 material) is not redistributable: no wheel, no
-  source, and no ORBIT result rows or figures are included. The code treats
-  ORBIT as an optional backend behind guarded imports, so every classical
-  experiment runs without it. The published sampler benchmark covers the
-  D-Wave Ocean sampler family only.
 - **IBM AMLSim raw data.** Regenerable from the public AMLSim generator; see
   `ibm/README.md`. Only derived aggregates are shipped in `ibm_results/`.
 - **No real bank transaction data are used anywhere in this work.**
