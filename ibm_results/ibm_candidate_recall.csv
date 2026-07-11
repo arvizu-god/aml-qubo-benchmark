@@ -1,0 +1,5 @@
+max_candidates,accounts_in_candidates,union_recall_all,union_recall_cycle,union_recall_fan_in
+12,333,0.06,0.068,0.042
+30,791,0.126,0.146,0.083
+60,1412,0.232,0.252,0.188
+120,2347,0.351,0.359,0.333

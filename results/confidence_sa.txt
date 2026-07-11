@@ -1,0 +1,5 @@
+backend=sa N=100 k=30
+|S|=30 recall=0.367
+autocorr_ratio=0.776
+n_distinct_elite=51 precision@k=0.367
+diversity(band=242.8)={'n_distinct': 51, 'mean_jaccard': 0.26789840848391017, 'entropy_norm': 0.9999999999870289, 'best_energy': -12140.420847309464}

@@ -1,0 +1,19 @@
+# conda environment for the public replication package.
+#   conda env create -f environment.yml
+#   conda activate aml-qubo
+#   python reproduce_all.py --quick
+name: aml-qubo
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10,<3.14
+  - numpy>=2.0,<3
+  - pandas>=2.0,<4
+  - networkx>=3.0,<4
+  - matplotlib>=3.7,<4
+  - pip
+  - pip:
+      - dimod>=0.12,<0.13
+      - dwave-samplers>=1.0,<2
+      - pulp>=2.7,<4
+      - highspy>=1.7,<2

@@ -1,0 +1,16 @@
+# Public replication environment for the flow-aware densest-k-subgraph
+# QUBO AML benchmark. Python 3.10+ required (tested on 3.13).
+#
+# Version pins match the ranges the frozen results were produced with.
+# `highspy` is REQUIRED for genuine MILP optimality certificates
+# (exact.milp_densest_k_certified); without it the CBC fallback runs but
+# `proved_optimal` remains False on every instance.
+
+numpy>=2.0,<3
+pandas>=2.0,<4
+networkx>=3.0,<4
+matplotlib>=3.7,<4
+dimod>=0.12,<0.13
+dwave-samplers>=1.0,<2
+pulp>=2.7,<4
+highspy>=1.7,<2

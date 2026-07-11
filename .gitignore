@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# non-redistributed data: obtain per ibm/README.md
+ibm/*.csv
+
+# scratch outputs from partial runs
+results/benchmark_chunk_*.csv
+*.executed.ipynb
+
+# private challenge material -- never commit
+orbit-0.6.0/
+vendor/

@@ -1,0 +1,6 @@
+method,frac_attains_optimum,mean_objective_shortfall,frac_matches_exact_recall
+local_search,1.0,0.0,1.0
+greedy,0.5625,0.1465721988813041,0.8125
+sa,0.375,0.299793160974363,0.53125
+flowscope,0.0,3.6865200141361747,0.3125
+topk_degree,0.0,1.0216847966407854,0.1875

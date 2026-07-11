@@ -1,0 +1,4 @@
+method,budget_accounts,tx_cov_both,tx_cov_any,recall_all,precision,recall_cycle,recall_fan_in
+density pipeline (QUBO),600,0.009,0.168,0.086,0.022,0.107,0.042
+weighted-degree (control),600,0.018,0.389,0.212,0.053,0.184,0.271
+FlowScope deflation,600,0.009,0.159,0.086,0.022,0.097,0.062
