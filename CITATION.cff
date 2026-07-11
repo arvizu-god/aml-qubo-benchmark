@@ -7,7 +7,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-07-11"
 license: MIT
-repository-code: "https://github.com/REPLACE-ME/aml-qubo-benchmark"
+repository-code: "https://github.com/arvizu-god/aml-qubo-benchmark"
 # doi: 10.5281/zenodo.REPLACE-ME   # fill in after the Zenodo deposit
 preferred-citation:
   type: article
