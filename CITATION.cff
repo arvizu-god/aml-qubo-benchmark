@@ -8,7 +8,7 @@ version: "1.0.0"
 date-released: "2026-07-11"
 license: MIT
 repository-code: "https://github.com/arvizu-god/aml-qubo-benchmark"
-# doi: 10.5281/zenodo.REPLACE-ME   # fill in after the Zenodo deposit
+# doi: 10.5281/zenodo.21312888
 preferred-citation:
   type: article
   title: "Objective Mismatch and Preprocessing Leakage in Flow-Aware Densest-k-Subgraph QUBO Methods for AML Screening"
