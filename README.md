@@ -74,9 +74,8 @@ instance and no certified optimality gap can be reported.
 
 ## Citing
 
-See `CITATION.cff`. Fill in the repository URL, Zenodo DOI, and arXiv id at
-release time; the tagged release must match the submitted manuscript and the
-commit hash is cited in the paper.
+See `CITATION.cff`. 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21312889.svg)](https://doi.org/10.5281/zenodo.21312889)
 
 ## License
 
