@@ -8,13 +8,21 @@ Functions
 ---------
 account_volume(G, n) -> np.ndarray : per-account total directed volume.
 directionality(G, n) -> np.ndarray : per-account |in-out|/(in+out) imbalance.
-directionality_weights(W, d, p) -> np.ndarray : W_ij * max(d_i,d_j)^p.
+directionality_weights(W, d, p, agg) -> np.ndarray : W_ij * agg(d_i,d_j)^p.
 expected_weight(W, vol) -> np.ndarray : null-model expected weight by volume.
 residual_weights(W, vol, gamma) -> np.ndarray : W - gamma*E[W] residual.
 standardized_residual(W, vol, gamma, ...) -> np.ndarray : standardized residual.
 build_anomaly_matrix(G, Gp, n, mode, p, gamma) -> np.ndarray : the anomaly weight
     matrix W~ used by the this benchmarks. in: G, G', n, mode; out: (n,n) matrix.
 induced_suspiciousness(R, S) -> float : total internal W~ of a selected set S.
+
+Directionality aggregators (E2.13, referee questions 1-2)
+---------------------------------------------------------
+The frozen pipeline uses agg="max": an edge is suspicious if EITHER endpoint is
+a strong net source/sink. The sweep_anomaly.py ablation exercises the three
+alternatives (mean / min / product) plus the p exponent, on TUNING_SEEDS only.
+p=0 makes every aggregator the constant 1, i.e. W~ = W' (no modulation): the
+counterfactual for the mixing-pool contrast-inversion mechanism.
 """
 from __future__ import annotations
 import numpy as np
@@ -52,12 +60,29 @@ def directionality(G: nx.DiGraph, n: int) -> np.ndarray:
 # ---------------------------------------------------------------------------
 # 2. DEFAULT OBJECTIVE -- directionality-modulated flow weight.
 # ---------------------------------------------------------------------------
-def directionality_weights(W: np.ndarray, d: np.ndarray, p: float = 2.0) -> np.ndarray:
-    """W~_ij = W'_ij * max(d_i, d_j) ** p. Nonnegative; symmetric; diagonal 0.
-    Down-weights flow between balanced accounts (legit cliques) and keeps flow
-    that touches a net source/sink (laundering throughput)."""
+#: edgewise aggregators of the two endpoint directionalities d_i, d_j.
+#: "max" is the frozen default; the others exist for the E2.13 mode ablation.
+DIR_AGGS = {
+    "max":     lambda d: np.maximum.outer(d, d),
+    "mean":    lambda d: 0.5 * np.add.outer(d, d),
+    "min":     lambda d: np.minimum.outer(d, d),
+    "product": lambda d: np.multiply.outer(d, d),
+}
+
+
+def directionality_weights(W: np.ndarray, d: np.ndarray, p: float = 2.0,
+                           agg: str = "max") -> np.ndarray:
+    """W~_ij = W'_ij * agg(d_i, d_j) ** p. Nonnegative; symmetric; diagonal 0.
+
+    agg="max" (frozen default) down-weights flow between balanced accounts
+    (legit cliques) and keeps flow that touches a net source/sink (laundering
+    throughput). agg in {"mean","min","product"} are E2.13 ablation variants:
+    "min"/"product" require BOTH endpoints imbalanced, "mean" is intermediate.
+    p=0 returns W' unchanged for every agg (0**0 == 1 under np.power)."""
     W = np.asarray(W, dtype=float)
-    F = np.power(np.maximum.outer(d, d), p)
+    if agg not in DIR_AGGS:
+        raise ValueError(f"unknown agg={agg!r}; choose from {list(DIR_AGGS)}")
+    F = np.power(DIR_AGGS[agg](np.asarray(d, dtype=float)), p)
     R = W * F
     np.fill_diagonal(R, 0.0)
     return R
@@ -116,6 +141,11 @@ def standardized_residual(W: np.ndarray, vol: np.ndarray, gamma: float = 1.0,
 # ---------------------------------------------------------------------------
 # 4. ONE-CALL ENTRY POINT -- drop-in for graph.weight_matrix in the QUBO/MILP path.
 # ---------------------------------------------------------------------------
+#: modes that route to directionality_weights, and the aggregator each selects.
+_DIR_MODES = {"directionality": "max", "dir_max": "max", "dir_mean": "mean",
+              "dir_min": "min", "dir_product": "product"}
+
+
 def build_anomaly_matrix(G: nx.DiGraph, Gp: nx.Graph, n: int,
                          mode: str = "directionality", p: float = 2.0,
                          gamma: float = 1.0, rescale: bool = True,
@@ -123,11 +153,16 @@ def build_anomaly_matrix(G: nx.DiGraph, Gp: nx.Graph, n: int,
     """G (flow attrs) + G' (weights) -> anomaly-normalized weight matrix W~.
 
     mode="directionality" : flow * max(d_i,d_j)**p   (DEFAULT, nonnegative).
+    mode="dir_max"        : alias of "directionality".
+    mode="dir_mean"       : flow * ((d_i+d_j)/2)**p  (E2.13 ablation).
+    mode="dir_min"        : flow * min(d_i,d_j)**p   (E2.13 ablation).
+    mode="dir_product"    : flow * (d_i*d_j)**p      (E2.13 ablation).
     mode="volume"         : signed activity residual (ablation).
     mode="standardized"   : signed within-strata z-score (ablation)."""
     W = weight_matrix(Gp, n)
-    if mode == "directionality":
-        return directionality_weights(W, directionality(G, n), p=p)
+    if mode in _DIR_MODES:
+        return directionality_weights(W, directionality(G, n), p=p,
+                                      agg=_DIR_MODES[mode])
     if mode == "volume":
         return residual_weights(W, account_volume(G, n), gamma=gamma,
                                 rescale=rescale, pct=pct)

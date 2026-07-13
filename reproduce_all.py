@@ -8,6 +8,7 @@ order, using the exact frozen commands from the APS OS runbook:
     grid       E1  36-cell x 20-seed classical benchmark grid
     mixed      E6  overlapping / multi-ring hard family + per-typology table
     alpha      alpha-sensitivity sweep (tuning-side calibration evidence)
+    anomaly    E2.13 directionality exponent p + aggregator ablation (TUNING)
     epsilon    E2  preprocessing-leak epsilon sweep
     ksweep     E3  wrong-k robustness sweep
     scaling    E4  phase-separated scaling study
@@ -18,6 +19,7 @@ order, using the exact frozen commands from the APS OS runbook:
     corr       E2.11 objective-recall correlation (frozen grid, no new solves)
     ibm        IBM / AMLSim generalization test (skipped if ibm/ data absent)
     pipeline   decomposition-validity + ranked-alert demo
+    ablate     E2.12 decomposition ablation (flow/random/component/full arms)
 
 Modes
 -----
@@ -81,6 +83,15 @@ def _stages():
     alpha_full = [[PY, "sweep_alpha.py", "--nseeds", "20"]]
     alpha_quick = [[PY, "sweep_alpha.py", "--nseeds", "3",
                     "--reads", "100", "--sweeps", "500"]]
+
+    anom_full = [[PY, "sweep_anomaly.py", "--cells", "3", "--nseeds", "8"]]
+    anom_quick = [[PY, "sweep_anomaly.py", "--cells", "1", "--nseeds", "2",
+                   "--p", "0", "2", "--modes", "dir_min",
+                   "--reads", "100", "--sweeps", "500", "--repeats", "1"]]
+
+    ablate_full = [[PY, "ablate_decomposition.py", "--nseeds", "20"]]
+    ablate_quick = [[PY, "ablate_decomposition.py", "--nseeds", "2",
+                     "--reads", "100", "--sweeps", "500"]]
 
     eps_full = [[PY, "sweep_epsilon.py", "--cells", "3", "--nseeds", "20",
                  "--eps", "0.0", "0.01", "0.02", "0.05", "0.1", "0.2"]]
@@ -172,6 +183,8 @@ def _stages():
          mixed_full, mixed_quick, {}),
         ("alpha",      "alpha-sensitivity sweep",
          alpha_full, alpha_quick, {}),
+        ("anomaly",    "E2.13 directionality p + aggregator ablation (TUNING)",
+         anom_full, anom_quick, {}),
         ("epsilon",    "E2 preprocessing-leak epsilon sweep",
          eps_full, eps_quick, {}),
         ("ksweep",     "E3 wrong-k robustness sweep",
@@ -192,6 +205,8 @@ def _stages():
          ibm_full, ibm_quick, {}),
         ("pipeline",   "decomposition validity + ranked-alert demo",
          pipe_full, pipe_quick, {}),
+        ("ablate",     "E2.12 decomposition ablation (flow/random/component/full)",
+         ablate_full, ablate_quick, {}),
     ]
 
 

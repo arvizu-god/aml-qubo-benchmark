@@ -26,6 +26,27 @@ Outputs (to --out-dir):
   ibm_candidate_recall.csv   : union recall vs alert depth.
   ibm_alerts.csv             : the ranked alert queue (density pipeline).
   fig_ibm_generalization.png : the two-panel result figure.
+
+Multi-window mode (E2.15, referee response plan Step 7)
+-------------------------------------------------------
+One window is insufficient evidence for a negative generalization claim.
+Passing --t-starts (several disjoint window starts) and/or --budgets (several
+alert depths, i.e. max_candidates values) switches to multi-window mode:
+
+  python ibm_experiment.py --data-dir ibm --t-starts 5 15 25 35 45 \
+      --budgets 20 40 --t-window 10 --backend sa
+
+Per (window, budget): the SAME pipeline + controls at matched budget, scored
+per window against that window's own recall ceiling. W~ is built once per
+window and reused across budgets. Windows with no in-window fraud accounts
+are recorded and skipped. Multi-window mode writes ONLY:
+
+  ibm_results_multiwindow.csv : per-(window, budget, method) metric rows.
+  fig_ibm_multiwindow.png     : per-window points with mean +- spread.
+
+and never touches the frozen single-window artifacts. The default invocation
+(no --t-starts, no --budgets) is byte-identical to the legacy single-window
+behavior.
 """
 from __future__ import annotations
 import argparse
@@ -178,6 +199,129 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
     return fig
 
 
+
+
+# ---------------------------------------------------------------------------
+# E2.15 -- multi-window / multi-budget mode (referee response plan, Step 7) --
+# ---------------------------------------------------------------------------
+def run_window_budget(prep, w, args, max_candidates: int) -> list:
+    """One (window, budget) arm: density pipeline at this alert depth, then the
+    two controls at the pipeline's realized account budget. Returns tagged
+    metric rows (list of dicts)."""
+    res, flagged_d = run_density_pipeline(
+        prep, args.backend, args.expand_size, max_candidates,
+        args.reads, args.sweeps, args.seed, args.n_replicas)
+    budget = len(flagged_d)
+    flagged_deg = degree_baseline(prep.W, budget)
+    flagged_fs = flowscope_deflation(prep.G, budget)
+    rows = [score_method("density pipeline (QUBO)", flagged_d, w, budget),
+            score_method("weighted-degree (control)", flagged_deg, w,
+                         len(flagged_deg)),
+            score_method("FlowScope deflation", flagged_fs, w,
+                         len(flagged_fs))]
+    for r in rows:
+        r.update(t_start=w.meta["t_start"], t_window=w.meta["t_window"],
+                 max_candidates=max_candidates,
+                 recall_ceiling=w.recall_ceiling,
+                 n_accounts=len(w.labels), n_fraud_accounts=len(w.ring),
+                 n_fraud_tx=len(w.fraud_edges))
+    return rows
+
+
+def plot_multiwindow(df: pd.DataFrame, path: str) -> None:
+    """Per-window points, mean +- min/max spread bars, one panel per metric.
+    Marker shape encodes the budget (max_candidates). No titles."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    metrics = [("recall_all", "account recall (vs window ceiling)"),
+               ("tx_cov_any", "tx coverage (>=1 endpoint)")]
+    methods = list(dict.fromkeys(df.method))
+    budgets = sorted(df.max_candidates.unique())
+    markers = ["o", "s", "^", "D"]
+    fig, axes = plt.subplots(1, len(metrics), figsize=(4.6 * len(metrics), 3.6))
+    axes = np.atleast_1d(axes)
+    xs = np.arange(len(methods))
+    for ax, (metric, label) in zip(axes, metrics):
+        for bi, b in enumerate(budgets):
+            g = df[df.max_candidates == b]
+            off = (bi - (len(budgets) - 1) / 2) * 0.18
+            for mi, m in enumerate(methods):
+                vals = g[g.method == m][metric].dropna().values
+                if not len(vals):
+                    continue
+                ax.scatter(np.full(len(vals), mi + off), vals, s=14,
+                           marker=markers[bi % len(markers)], alpha=0.55,
+                           color=f"C{bi}",
+                           label=(f"depth {b}" if mi == 0 else None))
+                mu = vals.mean()
+                ax.plot([mi + off - 0.07, mi + off + 0.07], [mu, mu],
+                        color=f"C{bi}", lw=2)
+                ax.plot([mi + off, mi + off], [vals.min(), vals.max()],
+                        color=f"C{bi}", lw=0.8, alpha=0.6)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([m.split(" (")[0] for m in methods],
+                           fontsize=8, rotation=12)
+        ax.set_ylabel(label)
+        ax.set_ylim(-0.02, 1.02)
+        ax.legend(fontsize=8, frameon=False)
+        ax.text(0.02, 0.96, f"({chr(ord('a') + list(axes).index(ax))})",
+                transform=ax.transAxes, va="top", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print(f"figure -> {path}", flush=True)
+
+
+def main_multiwindow(args) -> None:
+    from pipeline import prepare
+
+    t_starts = args.t_starts if args.t_starts is not None else [args.t_start]
+    budgets = args.budgets if args.budgets is not None else [20, 40]
+
+    os.makedirs(args.out_dir, exist_ok=True) if args.out_dir else None
+    results_dir = args.out_dir or args.results_dir
+    figures_dir = args.out_dir or args.figures_dir
+    os.makedirs(results_dir, exist_ok=True)
+    os.makedirs(figures_dir, exist_ok=True)
+
+    tx, accounts, alerts = load_amlsim(args.data_dir)
+    rows, skipped = [], []
+    for t0 in t_starts:
+        w = window_and_denoise(tx, alerts, t_start=t0, t_window=args.t_window,
+                               k_core_k=args.k_core, max_nodes=args.max_nodes)
+        print(f"\n{w.summary()}", flush=True)
+        if not w.ring:
+            print(f"  window t_start={t0}: no in-window fraud accounts -- "
+                  f"skipped", flush=True)
+            skipped.append(t0)
+            continue
+        t = time.time()
+        prep = prepare(transactions=w.transactions, labels=w.labels,
+                       pattern_of=w.pattern_of, objective="anomaly")
+        print(f"  W~ {prep.W.shape} in {time.time() - t:.0f}s", flush=True)
+        for mc in budgets:
+            t = time.time()
+            rows.extend(run_window_budget(prep, w, args, mc))
+            print(f"  depth {mc}: done in {time.time() - t:.0f}s", flush=True)
+
+    df = pd.DataFrame(rows)
+    out_csv = os.path.join(results_dir, "ibm_results_multiwindow.csv")
+    df.round(4).to_csv(out_csv, index=False)
+    print(f"\nrows: {len(df)} -> {out_csv}"
+          + (f"  (skipped windows: {skipped})" if skipped else ""), flush=True)
+
+    print("\n== E2.15 mean +- std over windows, by method x depth ==")
+    for metric in ("recall_all", "tx_cov_any", "tx_cov_both", "precision"):
+        agg = df.groupby(["method", "max_candidates"])[metric] \
+                .agg(["mean", "std", "count"]).round(3)
+        print(f"\n  {metric}:")
+        print(agg.to_string())
+
+    plot_multiwindow(df, os.path.join(figures_dir, "fig_ibm_multiwindow.png"))
+
+
 # ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
@@ -199,7 +343,16 @@ def main():
     ap.add_argument("--sweeps", type=int, default=700)
     ap.add_argument("--seed", type=int, default=100)
     ap.add_argument("--n-replicas", type=int, default=6)
+    ap.add_argument("--t-starts", nargs="+", type=int, default=None,
+                    help="E2.15 multi-window mode: several disjoint window "
+                         "starts (each of width --t-window)")
+    ap.add_argument("--budgets", nargs="+", type=int, default=None,
+                    help="E2.15: several alert depths (max_candidates values); "
+                         "default in multi-window mode: [20, 40]")
     args = ap.parse_args()
+
+    if args.t_starts is not None or args.budgets is not None:
+        return main_multiwindow(args)
 
     os.makedirs(args.out_dir, exist_ok=True) if args.out_dir else None
     results_dir = args.out_dir or args.results_dir
