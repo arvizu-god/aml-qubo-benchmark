@@ -15,3 +15,5 @@ results/benchmark_chunk_*.csv
 # private challenge material -- never commit
 orbit-0.6.0/
 vendor/
+
+regen_public_figures.py
