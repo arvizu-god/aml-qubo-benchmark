@@ -239,6 +239,16 @@ def _highs_version() -> str | None:
         return None
 
 
+def _user_site() -> str:
+    """Whether the per-user site-packages is on sys.path. When it is, packages
+    there shadow the environment's own copies."""
+    import site
+    user = site.getusersitepackages()
+    if not site.ENABLE_USER_SITE or user not in sys.path:
+        return "disabled"
+    return f"ENABLED ({user}, exists={Path(user).is_dir()})"
+
+
 def write_report(path: Path = REPORT_PATH) -> Path:
     def show(v, fmt=str):
         return "unknown" if v is None else fmt(v)
@@ -257,6 +267,7 @@ def write_report(path: Path = REPORT_PATH) -> Path:
         f"os:              {_os_string()}",
         f"python:          {platform.python_version()} "
         f"({platform.python_implementation()}, {sys.executable})",
+        f"user_site:       {_user_site()}",
         "",
         "[packages]",
     ]
