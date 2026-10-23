@@ -17,3 +17,7 @@ orbit-0.6.0/
 vendor/
 
 regen_public_figures.py
+
+# local revision brief and run logs -- never commit
+CLAUDE.md
+logs/

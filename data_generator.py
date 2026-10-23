@@ -78,7 +78,9 @@ class SmurfFan:
 @dataclass
 class LongCycle:
     n_accounts: int = 10               # LONG -> low-density ring in G'
-    amount: tuple = (10., 30.)         # MODERATE -> weak G' edges, eps-pruned
+    amount: tuple = (10., 30.)         # MODERATE -> weak G' edges, but NOT
+                                       # removed by eps=0.05 pruning under
+                                       # robust normalization
     kind: str = "long_cycle"
     illicit: bool = True
 
@@ -434,8 +436,10 @@ def _plant_smurf_fan(spec: SmurfFan, block: list, roles: dict, rng) -> list:
 
 def _plant_long_cycle(spec: LongCycle, block: list, roles: dict, rng) -> list:
     """Round-tripping A -> B -> ... -> A. Each node has in-degree=out-degree=1, so
-    in G' the block is a ring (plus a few two-step chords) -- LOW density. With
-    moderate amounts its weak edges are pruned, so densest-k never selects it.
+    in G' the block is a ring (plus a few two-step chords) -- LOW density. Its
+    amounts are moderate, so its G' edges are weak, but under robust
+    normalization eps=0.05 pruning does NOT remove them (10-seed probe: the
+    in-block G' pairs are identical at eps=0 and eps=0.05).
     This is the intended blind spot, not a bug."""
     for a in block:
         roles[a] = "cycle"

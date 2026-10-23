@@ -1,0 +1,30 @@
+Environment report (environment_check.py --report)
+generated: 2026-10-22T22:02:46
+
+[hardware]
+cpu_model:       AMD Ryzen 7 7800X3D 8-Core Processor
+physical_cores:  8
+logical_cores:   16
+ram_total_gb:    63.2
+
+[software]
+os:              Windows 11 Core (build 10.0.26300)
+python:          3.12.13 (CPython, C:\Users\Arturo Arvizu\.conda\envs\trinity\python.exe)
+
+[packages]
+numpy:           2.5.0  (imported from C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+                   also installed: 2.4.6 (C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+pandas:          3.0.3  (imported from C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+networkx:        3.6.1  (imported from C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+matplotlib:      3.11.0  (imported from C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+dimod:           0.12.21  (imported from C:\Users\Arturo Arvizu\AppData\Roaming\Python\Python312\site-packages)
+                   also installed: 0.12.22 (C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+dwave-samplers:  1.7.0  (imported from C:\Users\Arturo Arvizu\AppData\Roaming\Python\Python312\site-packages)
+                   also installed: 1.8.0 (C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+pulp:            3.3.2  (imported from C:\Users\Arturo Arvizu\AppData\Roaming\Python\Python312\site-packages)
+                   also installed: 3.3.2 (C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+highspy:         1.13.1  (imported from C:\Users\Arturo Arvizu\.conda\envs\trinity\Lib\site-packages)
+
+[solvers]
+cbc:             2.10.3 (C:\Users\Arturo Arvizu\AppData\Roaming\Python\Python312\site-packages\pulp\solverdir\cbc\win\i64\cbc.exe)
+highs:           1.13.1
