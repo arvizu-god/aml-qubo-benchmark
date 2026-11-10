@@ -87,6 +87,7 @@ def run_method(method: str, inst, objective="anomaly", repeats: int = 5,
     a = signal_alpha(W, k)
 
     objs, feas, walls, recs, last = [], [], [], [], None
+    precs, f1s, decoys, sizes = [], [], [], []
     n_runs = repeats if method in STOCHASTIC else 1
     for r in range(n_runs):
         mk = dict(kw)
@@ -114,13 +115,22 @@ def run_method(method: str, inst, objective="anomaly", repeats: int = 5,
         objs.append(res.objective)
         feas.append(float(res.feasible))
         walls.append(res.wall_time_s)
+        # Reviewer C2: every set metric is computed per repeat and averaged, as
+        # recall always was. Before this, precision, f1 and decoy_caught came from
+        # the LAST repeat only, so for sa they did not match the mean recall.
         S = set(res.S)
-        recs.append(len(S & ring) / len(ring) if ring else 0.0)
+        r_hit = len(S & ring) / len(ring) if ring else 0.0
+        p_hit = len(S & ring) / len(res.S) if res.S else 0.0
+        recs.append(r_hit)
+        precs.append(p_hit)
+        f1s.append(2 * r_hit * p_hit / (r_hit + p_hit) if (r_hit + p_hit) else 0.0)
+        decoys.append(len(S & decoy))
+        sizes.append(len(res.S))
         last = res
 
     rec = float(np.nanmean(recs))
-    prec_hit = (len(set(last.S) & ring) / len(last.S) if last and last.S else 0.0)
-    f1 = 2 * rec * prec_hit / (rec + prec_hit) if (rec + prec_hit) else 0.0
+    prec_hit = float(np.nanmean(precs))
+    f1 = float(np.nanmean(f1s))
 
     # cache the last stochastic run's sample energies for the TTS pass in run_cell
     cache = None
@@ -135,7 +145,7 @@ def run_method(method: str, inst, objective="anomaly", repeats: int = 5,
                     if last.wall_time_s and n_cand else float("nan"))
         cache = {"E": E, "w": wsamp, "t_single": t_single}
 
-    decoy_caught = len(set(last.S) & decoy) if last else 0
+    decoy_caught = float(np.nanmean(decoys))
     return {
         "method": method,
         "feasible_rate": float(np.nanmean(feas)),
@@ -143,6 +153,12 @@ def run_method(method: str, inst, objective="anomaly", repeats: int = 5,
         "objective_median": float(np.nanmedian(objs)),
         "recall": rec, "precision": prec_hit, "f1": f1,
         "decoy_caught": decoy_caught,
+        # share of repeats with |S| == k, and mean |S| over repeats (C2)
+        "size_ok_rate": float(np.mean([s == k for s in sizes])),
+        "size_mean": float(np.mean(sizes)),
+        # proved optimum flag from the MILP certificate; NaN for non-MILP methods
+        "milp_proved": (bool(last.info.get("optimal", False))
+                        if method == "milp" else float("nan")),
         "wall_s_median": float(np.nanmedian(walls)),
         "S": sorted(last.S) if last else [],
         "objective": last.objective if last else float("nan"),

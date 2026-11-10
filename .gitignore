@@ -21,3 +21,6 @@ regen_public_figures.py
 # local revision brief and run logs -- never commit
 CLAUDE.md
 logs/
+
+# scratch smoke outputs from revision scripts
+results/revision/smoke/
