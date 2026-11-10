@@ -93,14 +93,17 @@ def random_topology_recall(N: int, k: int, groups: dict,
 
 def instance_rows(seed: int, W, ring: set, pats: dict, legit: set, G,
                   methods, milp_time_limit: float = 15.0, reads: int = 400,
-                  sweeps: int = 2500, k: int | None = None) -> list:
+                  sweeps: int = 2500, k: int | None = None,
+                  milp_backend: str = "auto") -> list:
     """Per-seed long rows for one instance: one row per method x typology, plus
     OVERALL (recall on the whole ring) and legit_community (flag rate on the honest
     community, only if it exists). k defaults to |ring|.
 
     Columns: seed, method, typology, recall, size_ok (|S| == k), milp_proved
     (res.info['optimal'] for milp, else None). method 'random' is the Monte Carlo
-    expectation of a uniformly random k-subset (rng seeded with the instance seed)."""
+    expectation of a uniformly random k-subset (rng seeded with the instance seed).
+    milp_backend is passed to solvers.milp_solve ("auto" = HiGHS if highspy is
+    installed, else CBC; the frozen table matches CBC at 15 s, CLAUDE.md F14)."""
     k = len(ring) if k is None else k
     N = W.shape[0]
     groups = dict(pats)
@@ -115,7 +118,8 @@ def instance_rows(seed: int, W, ring: set, pats: dict, legit: set, G,
             size_ok = True
         else:
             if m == "milp":
-                res = solve("milp", W, k, time_limit=milp_time_limit)
+                res = solve("milp", W, k, time_limit=milp_time_limit,
+                            backend=milp_backend)
                 proved = bool(res.info.get("optimal", False))
             elif m == "sa":
                 res = solve("sa", W, k, num_reads=reads, num_sweeps=sweeps, seed=seed)
@@ -139,7 +143,8 @@ def per_topology_recall(seeds=range(100, 105),
                         methods=("milp", "sa", "flowscope"),
                         objective="anomaly", milp_time_limit: float = 15.0,
                         reads: int = 400, sweeps: int = 2500,
-                        p: float = 2.0, epsilon: float = 0.05) -> pd.DataFrame:
+                        p: float = 2.0, epsilon: float = 0.05,
+                        milp_backend: str = "auto") -> pd.DataFrame:
     """Recall of each method on EACH planted typology, averaged over seeds. k is
     the total illicit count (every method gets the same budget). MILP and SA are
     both densest-k (exact vs annealed) so their agreement isolates 'solver' from
@@ -152,7 +157,7 @@ def per_topology_recall(seeds=range(100, 105),
                                                    p=p, epsilon=epsilon)
         for r in instance_rows(seed, W, ring, pats, legit, G, methods,
                                milp_time_limit=milp_time_limit, reads=reads,
-                               sweeps=sweeps):
+                               sweeps=sweeps, milp_backend=milp_backend):
             acc.setdefault((r["method"], r["typology"]), []).append(r["recall"])
 
     rows = []

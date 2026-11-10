@@ -24,7 +24,11 @@ include_cycle True), N = 100, k = |ring| = 40, seeds.TEST_SEEDS (100 to 119).
 Conditions: p in {0, 0.5, 1, 2} x epsilon in {0, 0.05}; (p=2, eps=0.05) is frozen.
 Methods (via topology_breakdown.instance_rows, same dispatch as the frozen table):
   greedy, local_search (solver defaults: 5 restarts, seed 0), topk_degree,
-  milp (HiGHS, 15 s time limit; milp_proved = certified optimum),
+  milp (15 s time limit; backend CBC by default, --milp-backend to change;
+        milp_proved = certified optimum, which CBC never issues). CBC at 15 s
+        reproduces the frozen results/topology_breakdown.csv milp rows exactly;
+        HiGHS at 15 s returns incumbents at about half the local_search objective
+        (CLAUDE.md F14). The backend used is stored in column milp_backend.
   sa (400 reads, 2,500 sweeps, seed = instance seed),
   random (1,000 uniform k-subsets, rng = instance seed)   -> input_graph "W~"
   flowscope reads the raw directed graph G and does not depend on p or epsilon:
@@ -34,7 +38,7 @@ Methods (via topology_breakdown.instance_rows, same dispatch as the frozen table
 Inputs   none (instances are generated from the seed).
 Outputs  results/revision/ablation_preprocessing.csv
             long: seed, p, epsilon, method, input_graph, typology, recall, size_ok,
-            milp_proved (one row per seed x condition x method x typology; typology
+            milp_proved, milp_backend (one row per seed x condition x method x typology; typology
             covers the four illicit typologies, OVERALL and legit_community)
          results/revision/ablation_preprocessing_summary.csv
             mean recall per condition x method x typology with a seed-clustered 95%
@@ -47,6 +51,9 @@ Usage
     python ablate_preprocessing.py                    # full grid, 20 test seeds
     python ablate_preprocessing.py --nseeds 5
     python ablate_preprocessing.py --report-only      # re-print report from CSVs
+    python ablate_preprocessing.py --methods milp --update
+        # rerun only the milp rows and replace them in the existing long CSV,
+        # then rebuild the summary (smoke: add --smoke)
 """
 from __future__ import annotations
 
@@ -71,6 +78,7 @@ METHOD_ORDER = ["flowscope", "greedy", "local_search", "milp", "sa",
                 "topk_degree", "random"]
 DENSITY = ["greedy", "local_search", "milp", "sa"]
 MILP_TIME_LIMIT = 15.0
+MILP_BACKEND = "cbc"
 SA_READS = 400
 SA_SWEEPS = 2500
 N_EXPECTED = 100
@@ -87,13 +95,16 @@ def input_graph(m: str) -> str:
     return {"flowscope": "G (raw)", "random": "none"}.get(m, "W~")
 
 
-def run(seeds, p_values, eps_values, out_path: Path | None = None) -> pd.DataFrame:
+def run(seeds, p_values, eps_values, out_path: Path | None = None,
+        methods=METHOD_ORDER, milp_backend: str = MILP_BACKEND) -> pd.DataFrame:
+    w_methods = [m for m in W_METHODS if m in methods]
     rows = []
     for seed in seeds:
         t_seed = time.perf_counter()
         # flowscope: raw G only, one run per seed, copied to every condition
         W0, ring0, pats0, G0, _, legit0 = hard_instance(seed)
-        fs = instance_rows(seed, W0, ring0, pats0, legit0, G0, ["flowscope"])
+        fs = (instance_rows(seed, W0, ring0, pats0, legit0, G0, ["flowscope"])
+              if "flowscope" in methods else [])
         timings = []
         for p in p_values:
             for eps in eps_values:
@@ -102,12 +113,16 @@ def run(seeds, p_values, eps_values, out_path: Path | None = None) -> pd.DataFra
                 assert W.shape[0] == N_EXPECTED, W.shape
                 assert len(ring) == K_EXPECTED, len(ring)
                 assert ring == ring0 and legit == legit0
-                rs = instance_rows(seed, W, ring, pats, legit, G, W_METHODS,
+                rs = instance_rows(seed, W, ring, pats, legit, G, w_methods,
                                    milp_time_limit=MILP_TIME_LIMIT,
-                                   reads=SA_READS, sweeps=SA_SWEEPS)
+                                   reads=SA_READS, sweeps=SA_SWEEPS,
+                                   milp_backend=milp_backend)
                 for r in fs + rs:
                     rows.append(dict(r, p=p, epsilon=eps,
-                                     input_graph=input_graph(r["method"])))
+                                     input_graph=input_graph(r["method"]),
+                                     milp_backend=(milp_backend
+                                                   if r["method"] == "milp"
+                                                   else None)))
                 timings.append(time.perf_counter() - t0)
         print(f"seed {seed}: {time.perf_counter() - t_seed:.1f} s "
               f"(per condition {np.mean(timings):.1f} s)", flush=True)
@@ -116,10 +131,29 @@ def run(seeds, p_values, eps_values, out_path: Path | None = None) -> pd.DataFra
     return _frame(rows)
 
 
+COLS = ["seed", "p", "epsilon", "method", "input_graph", "typology", "recall",
+        "size_ok", "milp_proved", "milp_backend"]
+
+
 def _frame(rows) -> pd.DataFrame:
-    cols = ["seed", "p", "epsilon", "method", "input_graph", "typology", "recall",
-            "size_ok", "milp_proved"]
-    return pd.DataFrame(rows)[cols]
+    return pd.DataFrame(rows, columns=COLS)
+
+
+def merge_update(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Replace in `old` every row whose method appears in `new` (same seeds and
+    conditions required), keep the rest, and return a frame in a fixed order."""
+    meths = set(new.method)
+    key = ["seed", "p", "epsilon"]
+    old_cells = set(map(tuple, old[old.method.isin(meths)][key].drop_duplicates()
+                        .to_numpy()))
+    new_cells = set(map(tuple, new[key].drop_duplicates().to_numpy()))
+    assert old_cells == new_cells, "update covers different seeds/conditions"
+    old = old.reindex(columns=COLS)
+    out = pd.concat([old[~old.method.isin(meths)], new], ignore_index=True)
+    out["_m"] = out.method.map({m: i for i, m in enumerate(METHOD_ORDER)})
+    out["_t"] = out.typology.map({t: i for i, t in enumerate(ROW_ORDER)})
+    return (out.sort_values(["seed", "p", "epsilon", "_m", "_t"], kind="stable")
+               .drop(columns=["_m", "_t"]).reset_index(drop=True))
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
@@ -130,7 +164,9 @@ def summarize(df: pd.DataFrame) -> pd.DataFrame:
                                         sort=False):
         mean, lo, hi = clustered_mean_ci(g.recall, g.seed, seeds, idx)
         proved = g.milp_proved.dropna()
+        be = g.milp_backend.dropna().unique() if "milp_backend" in g else []
         out.append(dict(p=p, epsilon=eps, method=m, input_graph=g.input_graph.iloc[0],
+                        milp_backend=",".join(map(str, be)) if len(be) else None,
                         typology=t, n_seeds=g.seed.nunique(), recall_mean=mean,
                         recall_lo=lo, recall_hi=hi,
                         size_ok_share=float(g.size_ok.astype(bool).mean()),
@@ -163,7 +199,9 @@ def report(s: pd.DataFrame) -> None:
         print(piv.to_string(float_format=f2))
         mp = g[(g.method == "milp") & (g.typology == "OVERALL")]
         if len(mp):
-            print(f"   milp proved share: {mp.milp_proved_share.iloc[0]:.2f}; "
+            be = mp.milp_backend.iloc[0] if "milp_backend" in mp else "?"
+            print(f"   milp backend {be}, proved share: "
+                  f"{mp.milp_proved_share.iloc[0]:.2f}; "
                   f"size_ok share (all methods): {g.size_ok_share.min():.2f} min")
 
     print("\n=== C1 rule, first clause: long-cycle recall at p = 0, eps = 0.05 "
@@ -221,7 +259,19 @@ def main():
                     help="output folder (default results/revision)")
     ap.add_argument("--report-only", action="store_true",
                     help="read the summary CSV in out-dir and print the report")
+    ap.add_argument("--methods", default=",".join(METHOD_ORDER),
+                    help="comma-separated subset of " + ",".join(METHOD_ORDER))
+    ap.add_argument("--milp-backend", dest="milp_backend", default=MILP_BACKEND,
+                    choices=["cbc", "highs", "auto"],
+                    help=f"MILP backend (default {MILP_BACKEND})")
+    ap.add_argument("--update", action="store_true",
+                    help="replace the rows of --methods in the existing long CSV "
+                         "in out-dir instead of writing a new one")
     args = ap.parse_args()
+    methods = [m.strip() for m in args.methods.split(",") if m.strip()]
+    bad = set(methods) - set(METHOD_ORDER)
+    if bad:
+        ap.error(f"unknown methods {sorted(bad)}")
 
     out_dir = Path(args.out_dir or ("results/revision/smoke" if args.smoke
                                     else "results/revision"))
@@ -236,9 +286,20 @@ def main():
 
     t0 = time.perf_counter()
     print(f"seeds {seeds[0]}..{seeds[-1]} (n={len(seeds)}), p {p_values}, "
-          f"eps {eps_values} -> {out_dir}", flush=True)
-    df = run(seeds, p_values, eps_values, out_dir / LONG_NAME)
-    df.to_csv(out_dir / LONG_NAME, index=False)
+          f"eps {eps_values}, methods {methods}, milp backend {args.milp_backend}"
+          f"{' (update)' if args.update else ''} -> {out_dir}", flush=True)
+    long_path = out_dir / LONG_NAME
+    if args.update:
+        old = pd.read_csv(long_path)
+        new = run(seeds, p_values, eps_values, out_dir / ("partial_" + LONG_NAME),
+                  methods=methods, milp_backend=args.milp_backend)
+        df = merge_update(old, new)
+        assert len(df) == len(old), (len(df), len(old))
+        (out_dir / ("partial_" + LONG_NAME)).unlink(missing_ok=True)
+    else:
+        df = run(seeds, p_values, eps_values, long_path, methods=methods,
+                 milp_backend=args.milp_backend)
+    df.to_csv(long_path, index=False)
     s = summarize(df)
     s.to_csv(out_dir / SUMMARY_NAME, index=False)
     print(f"{len(df)} long rows, {len(s)} summary rows, "
