@@ -24,3 +24,7 @@ logs/
 
 # scratch smoke outputs from revision scripts
 results/revision/smoke/
+
+# local files of unknown origin, kept out of git (2026-11-09)
+figures/fig_cost_frontier.png
+results.zip
