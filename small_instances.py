@@ -39,6 +39,23 @@ Frozen preprocessing is inherited from `benchmark`: epsilon=0.05, norm="robust",
 mode="directionality", p=2. The amount ratio and background density default to
 the mid grid cell (2.0, 0.10).
 
+Typology of the planted block (rev(C1,C2))
+------------------------------------------
+`typology` selects the illicit block; it always has ring_size(N) accounts and the
+decoy is unchanged. All three use the per-edge band (lo, hi) =
+amount_band(amount_ratio, honest_amount) = (2, 20) at the default ratio 2.0, the
+same band the decoy uses, so the illicit-to-honest amount ratio means the same
+thing for every typology:
+
+  "scatter_gather" (default, the frozen E2.10 instances): ScatterGather with
+      source_out = (lo * n_mules, hi * n_mules), i.e. each source pushes a total
+      in that band, split over the mules by a Dirichlet draw, so a source->mule
+      edge is ~ (lo, hi) on average; mules forward 0.95 of inflow to dests.
+  "long_cycle": LongCycle(n_accounts=k, amount=(lo, hi)), one edge per hop.
+  "mixing_pool": MixingPool(n_accounts=k, amount=(lo, hi), density=0.9).
+  These are the exact constructions data_generator.make_hard_patterns uses.
+`amount_bands(...)` returns the bands as a dict for reporting.
+
 Functions
 ---------
 ring_size(N) / decoy_size(N) -> int
@@ -55,7 +72,7 @@ import math
 import numpy as np
 
 from data_generator import (GenParams, ScatterGather, LegitCommunity,
-                            amount_band, generate)
+                            LongCycle, MixingPool, amount_band, generate)
 from to_network import build_network
 from graph import build_gprime, weight_matrix
 from anomaly import build_anomaly_matrix
@@ -66,6 +83,7 @@ RING_FRAC = 0.30
 DECOY_FRAC = 0.20
 MIN_RING = 4
 MIN_DECOY = 3
+TYPOLOGIES = ("scatter_gather", "long_cycle", "mixing_pool")
 
 
 def ring_size(N: int) -> int:
@@ -96,7 +114,8 @@ def small_params(N: int, seed: int, amount_ratio: float = 2.0,
                  background_density: float = 0.10, n_decoys: int = 1,
                  decoy_frac: float | None = None,
                  camouflage_frac: float = CAMOUFLAGE_FRAC,
-                 honest_amount: tuple = (1.0, 10.0)) -> GenParams:
+                 honest_amount: tuple = (1.0, 10.0),
+                 typology: str = "scatter_gather") -> GenParams:
     """A hard-benchmark-style configuration whose planted blocks scale with N.
 
     n_decoys / decoy_frac / amount_ratio are the difficulty knobs. Density-vs-flow
@@ -113,12 +132,20 @@ def small_params(N: int, seed: int, amount_ratio: float = 2.0,
     d = max(MIN_DECOY, int(round(frac * N)))
     if k + n_decoys * d > N:
         raise ValueError(f"N={N} cannot hold ring {k} + {n_decoys} x decoy {d}")
-    n_sources, n_mules, n_dests = _scatter_split(k)
     lo, hi = amount_band(amount_ratio, honest_amount)
-    patterns = [
-        ScatterGather(n_sources=n_sources, n_mules=n_mules, n_dests=n_dests,
-                      source_out=(lo * n_mules, hi * n_mules), skim=0.05),
-    ]
+    if typology == "scatter_gather":
+        n_sources, n_mules, n_dests = _scatter_split(k)
+        patterns = [
+            ScatterGather(n_sources=n_sources, n_mules=n_mules, n_dests=n_dests,
+                          source_out=(lo * n_mules, hi * n_mules), skim=0.05),
+        ]
+    elif typology == "long_cycle":
+        patterns = [LongCycle(n_accounts=k, amount=(lo, hi))]
+    elif typology == "mixing_pool":
+        patterns = [MixingPool(n_accounts=k, amount=(lo, hi), density=0.9)]
+    else:
+        raise ValueError(f"unknown typology {typology!r}; expected one of "
+                         f"{TYPOLOGIES}")
     for _ in range(n_decoys):
         patterns.append(LegitCommunity(n_accounts=d, amount=(lo, hi), density=0.9))
     return GenParams(N=N, noise_rate=background_density,
@@ -131,12 +158,13 @@ def small_instance(N: int, seed: int, amount_ratio: float = 2.0,
                    background_density: float = 0.10, n_decoys: int = 1,
                    decoy_frac: float | None = None,
                    epsilon: float = EPSILON, norm: str = NORM,
-                   p: float = 2.0) -> Instance:
+                   p: float = 2.0, typology: str = "scatter_gather") -> Instance:
     """Build one small labelled instance with the FROZEN preprocessing. Returns
     the same `benchmark.Instance` the grid uses, so `inst.objective('anomaly')`,
     `inst.ring`, `inst.decoy`, `inst.k`, and `inst.G` all behave identically."""
     params = small_params(N, seed, amount_ratio, background_density,
-                          n_decoys=n_decoys, decoy_frac=decoy_frac)
+                          n_decoys=n_decoys, decoy_frac=decoy_frac,
+                          typology=typology)
     toy = generate(seed=seed, params=params)
     G = build_network(toy.transactions, toy.labels, toy.roles, toy.pattern_of)
     Gp = build_gprime(G, epsilon=epsilon, normalize=True, norm=norm)
@@ -146,6 +174,30 @@ def small_instance(N: int, seed: int, amount_ratio: float = 2.0,
     decoy = {a for a, kk in toy.pattern_of.items() if kk == "legit_community"}
     return Instance(toy=toy, G=G, Gp=Gp, W=W, ring=ring, decoy=decoy,
                     k=len(ring), W_anom=W_anom, p=p)
+
+
+def amount_bands(N: int, typology: str = "scatter_gather",
+                 amount_ratio: float = 2.0,
+                 honest_amount: tuple = (1.0, 10.0)) -> dict:
+    """The amount bands small_params uses for one (N, typology), for reporting.
+    `edge_band` is the per-edge illicit band (lo, hi); for scatter-gather the
+    planted parameter is the per-source total `source_out`."""
+    k = ring_size(N)
+    lo, hi = amount_band(amount_ratio, honest_amount)
+    out = {"N": N, "typology": typology, "k": k, "amount_ratio": amount_ratio,
+           "honest_band": tuple(honest_amount), "edge_band": (lo, hi),
+           "decoy_band": (lo, hi)}
+    if typology == "scatter_gather":
+        n_sources, n_mules, n_dests = _scatter_split(k)
+        out.update(shape=f"{n_sources} sources, {n_mules} mules, {n_dests} dests",
+                   source_out=(lo * n_mules, hi * n_mules))
+    elif typology == "long_cycle":
+        out.update(shape=f"cycle of {k}")
+    elif typology == "mixing_pool":
+        out.update(shape=f"pool of {k}, density 0.9")
+    else:
+        raise ValueError(f"unknown typology {typology!r}")
+    return out
 
 
 # ---------------------------------------------------------------------------
