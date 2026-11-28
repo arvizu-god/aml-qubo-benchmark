@@ -277,7 +277,15 @@ def _paired_boot(diff: np.ndarray, B: int = 10_000, rng=None):
 
 
 def verdict(df: pd.DataFrame) -> None:
-    from scipy.stats import spearmanr
+    try:
+        from scipy.stats import spearmanr
+    except ImportError:
+        # scipy is not in environment.yml: same rho (average ranks for ties)
+        # from the numpy implementation; no p-value without scipy.
+        from objective_recall_corr import spearman_rho
+
+        def spearmanr(x, y):
+            return spearman_rho(x, y), float("nan")
     one = df.drop_duplicates(subset=["arm", "cell", "seed"])
     piv = one.pivot_table(index=["cell", "seed"], columns="arm",
                           values="candidate_recall_at_budget")
@@ -306,7 +314,8 @@ def verdict(df: pd.DataFrame) -> None:
             print(f"    {m:12s} rho=undefined (statistic constant)")
             continue
         rho, pv = spearmanr(g.candidate_recall_at_budget, g.union_recall)
-        print(f"    {m:12s} rho={rho:+.3f}  p={pv:.2e}  (n={len(g)})")
+        ptxt = f"{pv:.2e}" if np.isfinite(pv) else "n/a (scipy absent)"
+        print(f"    {m:12s} rho={rho:+.3f}  p={ptxt}  (n={len(g)})")
     print("=" * 68)
 
 

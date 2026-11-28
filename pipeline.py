@@ -249,11 +249,11 @@ def guess_typology(roles: dict, retention: float) -> str:
     srcs = vals.count("source") / n
     dsts = vals.count("destination") / n
     if mids > 0.6:
-        return "mixing / pass-through pool"
+        return "mixing pool"
     if srcs > 0.45 and dsts < 0.25:
-        return "aggregation (smurf) fan"
+        return "smurf fan"
     if srcs > 0.15 and dsts > 0.15 and mids > 0.15:
-        return "scatter-gather layering"
+        return "scatter-gather chain"
     return "dense suspicious block"
 
 

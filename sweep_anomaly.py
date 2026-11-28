@@ -42,6 +42,7 @@ from anomaly import build_anomaly_matrix
 from benchmark import Cell, make_instance
 from benchmark_run import run_method
 from seeds import TUNING_SEEDS
+from topology_breakdown import TYPOLOGY_LABELS
 
 # same curated cells as sweep_epsilon: density 0.10 / 1 decoy,
 # amount ratio hardest (1.0) -> easiest-magnitude (8.0).
@@ -222,7 +223,7 @@ def make_figure(df: pd.DataFrame, path: str) -> None:
     sa = ax_p[ax_p.method == "sa"]
     for pat in PATTERNS:
         mu = [sa[sa.p == p][f"recall_{pat}"].mean() for p in ps]
-        axB.plot(ps, mu, marker="o", ms=4, label=pat.replace("_", "-"))
+        axB.plot(ps, mu, marker="o", ms=4, label=TYPOLOGY_LABELS[pat])
     axB.axvline(FROZEN_P, ls=":", lw=1, color="gray")
     axB.set_xlabel("directionality exponent $p$")
     axB.set_ylabel("recall (sa), by typology")
@@ -234,7 +235,7 @@ def make_figure(df: pd.DataFrame, path: str) -> None:
     one = ax_p.drop_duplicates(subset=["cell", "seed", "p"])
     for pat in PATTERNS:
         mu = [one[one.p == p][f"contrast_{pat}"].mean() for p in ps]
-        axC.plot(ps, mu, marker="o", ms=4, label=pat.replace("_", "-"))
+        axC.plot(ps, mu, marker="o", ms=4, label=TYPOLOGY_LABELS[pat])
     axC.axhline(1.0, ls="--", lw=1, color="gray")
     axC.set_yscale("log")
     axC.set_xlabel("directionality exponent $p$")

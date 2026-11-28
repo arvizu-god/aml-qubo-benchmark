@@ -1,0 +1,243 @@
+figure,panel,series,x,y,y_lo,y_hi,n,note
+fig2_typology,main,topk_degree,mixing_pool,0.2833333333333333,0.08542763188270139,0.48123903478396524,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,topk_degree,scatter_gather,0.653846153846154,0.5713553438864339,0.736336963805874,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,topk_degree,smurf_fan,0.5000000000000001,0.3336090434752444,0.6663909565247559,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,topk_degree,long_cycle,0.315,0.19552196854651482,0.4344780314534852,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,greedy,mixing_pool,0.4583333333333333,0.2293561389327652,0.6873105277339014,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,greedy,scatter_gather,0.876923076923077,0.7947917057536054,0.9590544480925487,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,greedy,smurf_fan,0.5181818181818182,0.3407343518550624,0.695629284508574,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,greedy,long_cycle,0.2800000000000001,0.18726381504504302,0.37273618495495714,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,milp,mixing_pool,0.4416666666666667,0.23567988176152876,0.6476534515718047,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,milp,scatter_gather,0.7384615384615385,0.6399519348087255,0.8369711421143515,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,milp,smurf_fan,0.4454545454545455,0.29090909090909095,0.6000000000000001,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,milp,long_cycle,0.31999999999999995,0.2220204102886728,0.4179795897113271,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,sa,mixing_pool,0.375,0.18588657136816306,0.564113428631837,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,sa,scatter_gather,0.6807692307692307,0.595544154591691,0.7659943069467704,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,sa,smurf_fan,0.47727272727272724,0.3149675357149352,0.6395779188305193,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,sa,long_cycle,0.34500000000000003,0.1733171528661061,0.516682847133894,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,flowscope,mixing_pool,0.9499999999999998,0.8432812627094524,1.0567187372905473,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,flowscope,scatter_gather,0.7884615384615385,0.6623569514557308,0.9145661254673463,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,flowscope,smurf_fan,0.4409090909090909,0.348758477578576,0.5330597042396059,20.0,mean +- 1 s.d. over seeds
+fig2_typology,main,flowscope,long_cycle,0.6499999999999999,0.4753575080342701,0.8246424919657297,20.0,mean +- 1 s.d. over seeds
+fig2_typology_p0_p2,mixing_pool,topk_degree,p=2,0.2833333333333333,0.19999999999999998,0.3749999999999999,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,greedy,p=2,0.4583333333333333,0.35833333333333334,0.5583333333333333,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,local_search,p=2,0.4666666666666665,0.35833333333333334,0.575,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,milp,p=2,0.4416666666666667,0.35,0.5333333333333334,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,mixing_pool,sa,p=2,0.375,0.29166666666666663,0.4583333333333333,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,flowscope,p=2,0.9499999999999998,0.9,0.9916666666666668,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,topk_degree,p=0,0.95,0.9083333333333332,0.9833333333333334,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,greedy,p=0,0.9583333333333333,0.8833333333333334,1.0,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,local_search,p=0,0.95,0.9083333333333332,0.9833333333333334,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,milp,p=0,0.4416666666666667,0.3416666666666667,0.5416666666666666,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,mixing_pool,sa,p=0,0.6583333333333334,0.5833333333333333,0.7250000000000001,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,mixing_pool,flowscope,p=0,0.9499999999999998,0.9,0.9916666666666668,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,topk_degree,p=2,0.653846153846154,0.6192307692307691,0.6884615384615386,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,greedy,p=2,0.876923076923077,0.8384615384615385,0.9115384615384615,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,local_search,p=2,0.8615384615384617,0.823076923076923,0.8961538461538463,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,milp,p=2,0.7384615384615385,0.6923076923076923,0.7807692307692309,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,scatter_gather,sa,p=2,0.6807692307692307,0.646153846153846,0.7192307692307691,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,flowscope,p=2,0.7884615384615385,0.7307692307692308,0.8423076923076923,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,topk_degree,p=0,0.7461538461538463,0.6884615384615385,0.8000000000000002,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,greedy,p=0,0.6923076923076923,0.5961538461538461,0.7846153846153846,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,local_search,p=0,0.7423076923076923,0.6692307692307693,0.8115384615384617,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,milp,p=0,0.3961538461538462,0.3307692307692308,0.4538461538461539,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,scatter_gather,sa,p=0,0.5230769230769231,0.46153846153846156,0.5884615384615384,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,scatter_gather,flowscope,p=0,0.7884615384615385,0.7307692307692308,0.8423076923076923,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,topk_degree,p=2,0.5000000000000001,0.42727272727272725,0.5727272727272728,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,greedy,p=2,0.5181818181818182,0.4409090909090909,0.5954545454545455,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,local_search,p=2,0.5,0.42727272727272714,0.5772727272727273,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,milp,p=2,0.4454545454545455,0.37727272727272726,0.5136363636363637,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,smurf_fan,sa,p=2,0.47727272727272724,0.4045454545454546,0.5499999999999999,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,flowscope,p=2,0.4409090909090909,0.3999999999999999,0.4818181818181818,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,topk_degree,p=0,0.4409090909090909,0.3909090909090908,0.49090909090909085,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,greedy,p=0,0.4636363636363637,0.37727272727272726,0.55,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,local_search,p=0,0.39999999999999997,0.3454545454545454,0.4545454545454545,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,milp,p=0,0.3954545454545454,0.34545454545454535,0.44545454545454544,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,smurf_fan,sa,p=0,0.4409090909090909,0.38636363636363635,0.4954545454545454,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,smurf_fan,flowscope,p=0,0.4409090909090909,0.3999999999999999,0.4818181818181818,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,topk_degree,p=2,0.315,0.26499999999999996,0.37,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,greedy,p=2,0.2800000000000001,0.24,0.31999999999999995,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,local_search,p=2,0.29000000000000004,0.24999999999999994,0.32999999999999996,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,milp,p=2,0.31999999999999995,0.275,0.36499999999999994,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,long_cycle,sa,p=2,0.34500000000000003,0.27,0.42000000000000004,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,flowscope,p=2,0.6499999999999999,0.5700000000000001,0.725,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,topk_degree,p=0,0.475,0.40499999999999997,0.5349999999999999,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,greedy,p=0,0.395,0.31500000000000006,0.47000000000000003,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,local_search,p=0,0.42000000000000004,0.34500000000000003,0.48999999999999994,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,milp,p=0,0.45999999999999996,0.39,0.5299999999999999,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,long_cycle,sa,p=0,0.39499999999999996,0.3248750000000001,0.4699999999999999,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,long_cycle,flowscope,p=0,0.6499999999999999,0.5700000000000001,0.725,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,topk_degree,p=2,0.29166666666666663,0.20833333333333331,0.3833333333333333,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,greedy,p=2,0.5083333333333333,0.425,0.5999999999999999,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,local_search,p=2,0.5416666666666667,0.45,0.6333333333333334,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,milp,p=2,0.35,0.25833333333333336,0.4333333333333334,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,legit_community,sa,p=2,0.4416666666666666,0.36666666666666664,0.5166666666666666,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,flowscope,p=2,0.95,0.9083333333333332,0.9833333333333334,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,topk_degree,p=0,0.9416666666666667,0.9083333333333332,0.975,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,greedy,p=0,0.9666666666666668,0.9083333333333334,1.0,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,local_search,p=0,0.9916666666666668,0.975,1.0,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,milp,p=0,0.42499999999999993,0.33333333333333337,0.5083333333333333,20.0,"eps=0.05, seed-clustered 95% CI; milp = CBC 15 s, not proved"
+fig2_typology_p0_p2,legit_community,sa,p=0,0.6583333333333333,0.5666666666666667,0.7500000000000001,20.0,"eps=0.05, seed-clustered 95% CI"
+fig2_typology_p0_p2,legit_community,flowscope,p=0,0.95,0.9083333333333332,0.9833333333333334,20.0,"eps=0.05, seed-clustered 95% CI"
+fig3_paired_stats,grid,sa - topk_degree,mean_diff,0.009413580246913578,0.0010030864197530845,0.017608024691358023,20.0,seed-clustered 95% CI; wilcoxon_p_seed=0.07111; n_instances=720
+fig3_paired_stats,grid,sa - milp,mean_diff,-0.004243827160493828,-0.012345679012345675,0.00396604938271605,20.0,seed-clustered 95% CI; wilcoxon_p_seed=0.3535; n_instances=720
+fig3_paired_stats,grid,sa - greedy,mean_diff,-0.11118827160493826,-0.11922839506172839,-0.1033329475308642,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig3_paired_stats,grid,sa - local_search,mean_diff,-0.10942901234567902,-0.11700617283950616,-0.10205246913580249,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig3_paired_stats,grid,sa - flowscope,mean_diff,-0.209429012345679,-0.2205246913580247,-0.19733024691358025,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig3_paired_stats,grid,local_search - flowscope,mean_diff,-0.1,-0.1136574074074074,-0.08574074074074074,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig3_paired_stats,grid,greedy - flowscope,mean_diff,-0.09824074074074073,-0.11296296296296293,-0.08305439814814815,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig3_paired_stats,grid,milp - flowscope,mean_diff,-0.20518518518518516,-0.21861111111111112,-0.1911099537037037,20.0,seed-clustered 95% CI; wilcoxon_p_seed=1.907e-06; n_instances=720
+fig4_scaling,a_recall,local_search,20,1.0,1.0,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,30,0.9846153846153847,0.9538461538461538,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,50,0.9846153846153847,0.9538461538461538,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,80,0.9846153846153847,0.9538461538461538,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,120,0.8923076923076924,0.8615384615384615,0.9230769230769231,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,200,0.9076923076923077,0.8615384615384615,0.953846153846154,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,local_search,300,0.8615384615384617,0.8153846153846154,0.9076923076923078,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,milp,20,1.0,1.0,1.0,5.0,seed bootstrap 95% CI; milp_proved 5/5; max wall 0.15 s
+fig4_scaling,a_recall,milp,30,0.9846153846153847,0.9538461538461538,1.0,5.0,seed bootstrap 95% CI; milp_proved 5/5; max wall 0.29 s
+fig4_scaling,a_recall,milp,50,0.9846153846153847,0.9538461538461538,1.0,5.0,seed bootstrap 95% CI; milp_proved 5/5; max wall 4.49 s
+fig4_scaling,a_recall,milp,80,0.8923076923076924,0.8153846153846155,0.953846153846154,5.0,seed bootstrap 95% CI; milp_proved 0/5; max wall 10.63 s
+fig4_scaling,a_recall,milp,120,0.4461538461538462,0.3384615384615385,0.5538461538461539,5.0,seed bootstrap 95% CI; milp_proved 0/5; max wall 11.69 s
+fig4_scaling,a_recall,milp,200,0.10769230769230771,0.015384615384615385,0.20000000000000004,5.0,seed bootstrap 95% CI; milp_proved 0/5; max wall 14.84 s
+fig4_scaling,a_recall,milp,300,0.0,0.0,0.0,5.0,seed bootstrap 95% CI; milp_proved 0/5; max wall 13.89 s
+fig4_scaling,a_recall,sa,20,1.0,1.0,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,30,0.9692307692307693,0.9384615384615385,1.0,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,50,0.8615384615384615,0.8461538461538461,0.8923076923076924,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,80,0.6461538461538462,0.6153846153846154,0.676923076923077,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,120,0.4769230769230769,0.4153846153846154,0.5384615384615384,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,200,0.36923076923076925,0.3384615384615385,0.38461538461538464,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,sa,300,0.27692307692307694,0.24615384615384617,0.3076923076923077,5.0,seed bootstrap 95% CI
+fig4_scaling,a_recall,random_k_over_N,20,0.65,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,30,0.43333333333333335,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,50,0.26,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,80,0.1625,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,120,0.10833333333333334,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,200,0.065,,,,k=13
+fig4_scaling,a_recall,random_k_over_N,300,0.043333333333333335,,,,k=13
+fig4_scaling,b_phase,t_aggregate,20,0.002039740001782775,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,20,0.0006043599976692348,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,30,0.0021315200021490453,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,30,0.0011035000090487302,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,50,0.0030456199951004238,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,50,0.0027219399926252663,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,80,0.007821239990880713,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,80,0.007232620002469048,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,120,0.008380139991641045,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,120,0.01937318000709638,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,200,0.019382180005777627,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,200,0.06321786000044086,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_aggregate,300,0.040545160009060055,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_project,300,0.16238251999602654,,,,"mean over seeds, s"
+fig4_scaling,b_phase,t_solve_sa,20,0.21657530000666156,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,30,0.37714383998536505,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,50,0.7757707399956416,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,80,1.455054119991837,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,120,2.6154509599960876,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,200,5.585840580001241,,,,"mean over seeds of the median repeat wall, s"
+fig4_scaling,b_phase,t_solve_sa,300,10.83025697999401,,,,"mean over seeds of the median repeat wall, s"
+fig5_sampler_diagnostics,opt_gap,dwave_sa,20,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sa,30,0.0181895129566121,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sa,50,0.1184396684636808,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sa,80,0.2444163271888377,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sqa,20,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sqa,30,0.0195699630561225,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sqa,50,0.1137670379553594,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_sqa,80,0.2658513517839201,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_rotor,20,0.0558783609690657,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_rotor,30,0.2079497425002728,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_rotor,50,0.3922436002044258,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_rotor,80,0.5726314349328716,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_tabu,20,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_tabu,30,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_tabu,50,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_tabu,80,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_steepest,20,0.0,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_steepest,30,0.0533388543328169,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_steepest,50,0.0738207952842577,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_steepest,80,0.06711812468315,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_random,20,0.218751067737661,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_random,30,0.3890506048677951,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_random,50,,,,,
+fig5_sampler_diagnostics,opt_gap,dwave_random,80,,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sa,20,0.959625,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sa,30,0.96625,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sa,50,0.975875,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sa,80,0.98525,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sqa,20,0.957875,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sqa,30,0.964125,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sqa,50,0.9755,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_sqa,80,0.985,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_rotor,20,0.32025,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_rotor,30,0.259125,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_rotor,50,0.2101249999999999,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_rotor,80,0.189125,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_tabu,20,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_tabu,30,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_tabu,50,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_tabu,80,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_steepest,20,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_steepest,30,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_steepest,50,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_steepest,80,1.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_random,20,0.074375,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_random,30,0.1107499999999999,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_random,50,0.0,,,,
+fig5_sampler_diagnostics,feasible_rate,dwave_random,80,0.0,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sa,20,0.3408321142196655,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sa,30,0.6034761667251587,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sa,50,1.2276467084884644,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sa,80,2.6949020624160767,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sqa,20,13.762622117996216,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sqa,30,30.52966332435608,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sqa,50,82.73220658302307,,,,
+fig5_sampler_diagnostics,wall_s,dwave_sqa,80,261.8201380968094,,,,
+fig5_sampler_diagnostics,wall_s,dwave_rotor,20,0.5768847465515137,,,,
+fig5_sampler_diagnostics,wall_s,dwave_rotor,30,1.0048961639404297,,,,
+fig5_sampler_diagnostics,wall_s,dwave_rotor,50,2.30095648765564,,,,
+fig5_sampler_diagnostics,wall_s,dwave_rotor,80,5.7406545877456665,,,,
+fig5_sampler_diagnostics,wall_s,dwave_tabu,20,8.400673985481262,,,,
+fig5_sampler_diagnostics,wall_s,dwave_tabu,30,8.401352405548096,,,,
+fig5_sampler_diagnostics,wall_s,dwave_tabu,50,8.403221607208252,,,,
+fig5_sampler_diagnostics,wall_s,dwave_tabu,80,8.408056020736694,,,,
+fig5_sampler_diagnostics,wall_s,dwave_steepest,20,0.0010002851486206,,,,
+fig5_sampler_diagnostics,wall_s,dwave_steepest,30,0.0019998550415039,,,,
+fig5_sampler_diagnostics,wall_s,dwave_steepest,50,0.0039975643157958,,,,
+fig5_sampler_diagnostics,wall_s,dwave_steepest,80,0.0105119943618774,,,,
+fig5_sampler_diagnostics,wall_s,dwave_random,20,0.0004991292953491,,,,
+fig5_sampler_diagnostics,wall_s,dwave_random,30,0.0,,,,not drawn (0 on log axis)
+fig5_sampler_diagnostics,wall_s,dwave_random,50,0.0009998083114624,,,,
+fig5_sampler_diagnostics,wall_s,dwave_random,80,0.0019993782043457,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sa,20,4.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sa,30,35.45,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sa,50,40.45,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sa,80,40.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sqa,20,4.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sqa,30,36.6,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sqa,50,40.5,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_sqa,80,40.95,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_rotor,20,10.05,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_rotor,30,11.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_rotor,50,9.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_rotor,80,8.95,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_tabu,20,1.2,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_tabu,30,1.0,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_tabu,50,1.05,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_tabu,80,1.1,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_steepest,20,18.35,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_steepest,30,39.75,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_steepest,50,40.95,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_steepest,80,41.0,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_random,20,4.5,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_random,30,5.85,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_random,50,0.0,,,,
+fig5_sampler_diagnostics,n_distinct_elite,dwave_random,80,0.0,,,,
+fig_amlsim_generalization,left,density pipeline (SA),recall_all,0.086,,,600.0,csv method key: density pipeline (QUBO)
+fig_amlsim_generalization,left,density pipeline (SA),recall_cycle,0.107,,,600.0,csv method key: density pipeline (QUBO)
+fig_amlsim_generalization,left,density pipeline (SA),recall_fan_in,0.042,,,600.0,csv method key: density pipeline (QUBO)
+fig_amlsim_generalization,left,weighted-degree (control),recall_all,0.212,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,weighted-degree (control),recall_cycle,0.184,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,weighted-degree (control),recall_fan_in,0.271,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,FlowScope deflation,recall_all,0.086,,,600.0,csv method key: FlowScope deflation
+fig_amlsim_generalization,left,FlowScope deflation,recall_cycle,0.097,,,600.0,csv method key: FlowScope deflation
+fig_amlsim_generalization,left,FlowScope deflation,recall_fan_in,0.062,,,600.0,csv method key: FlowScope deflation

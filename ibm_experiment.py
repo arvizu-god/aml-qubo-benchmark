@@ -145,14 +145,24 @@ def candidate_recall_curve(W, w, depths, expand_size) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # figure ---------------------------------------------------------------------
 # ---------------------------------------------------------------------------
+# Display names for the `method` key (reviewer C8). The CSV key stays
+# "density pipeline (QUBO)"; figures show the solver actually run (the
+# classical SA backend, the default and the only public one).
+METHOD_LABELS = {"density pipeline (QUBO)": "density pipeline (SA)"}
+
+
 def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
-                 path: str | None = None):
+                 path: str | None = None, titles: bool = True,
+                 figsize=(13, 4.8)):
+    """Two panels: matched-budget recall by method and typology, and candidate
+    union recall vs alert depth. `w` needs only `.by_typology` (its keys).
+    titles=False drops the axis titles and suptitle (revision figure style)."""
     import matplotlib.pyplot as plt
     typs = sorted(w.by_typology.keys())
     cats = ["recall_all"] + [f"recall_{t}" for t in typs]
     catlab = ["all illicit"] + [t.replace("_", "-") for t in typs]
 
-    fig, (axL, axR) = plt.subplots(1, 2, figsize=(13, 4.8))
+    fig, (axL, axR) = plt.subplots(1, 2, figsize=figsize)
 
     # left: matched-budget recall by method and typology
     methods = list(results["method"])
@@ -165,7 +175,7 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
         rrow = results[results["method"] == m].iloc[0]
         vals = [rrow.get(c, np.nan) for c in cats]
         axL.bar(x + j * width - 0.4 + width / 2, vals, width,
-                label=m, color=colors.get(m, None))
+                label=METHOD_LABELS.get(m, m), color=colors.get(m, None))
     axL.axhline(1.0, ls="--", c="#cc3333", lw=1, alpha=0.8)
     axL.text(-0.4, 1.02, "recall ceiling = 1.00 (survived denoise)",
              ha="left", va="bottom", fontsize=8, color="#cc3333")
@@ -175,8 +185,9 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
     axL.set_ylim(0, 1.08)
     axL.legend(frameon=False, fontsize=8, loc="center right",
                bbox_to_anchor=(0.99, 0.6))
-    axL.set_title("No magnitude-based detector recovers smurfed\ncycle/fan laundering",
-                  fontsize=10)
+    if titles:
+        axL.set_title("No magnitude-based detector recovers smurfed\ncycle/fan laundering",
+                      fontsize=10)
 
     # right: candidate union recall vs alert depth
     axR.plot(curve["accounts_in_candidates"], curve["union_recall_all"],
@@ -188,11 +199,11 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
     axR.set_ylabel("candidate-union recall")
     axR.set_ylim(0, 1.05)
     axR.legend(frameon=False, fontsize=8, loc="upper left")
-    axR.set_title("Even the decomposition CEILING climbs slowly\n"
-                  "with depth -- signal is dispersed, not dense", fontsize=10)
-
-    fig.suptitle("IBM AMLSim generalization test: hardened pipeline on real, "
-                 "out-of-distribution laundering", fontsize=11, y=1.02)
+    if titles:
+        axR.set_title("Even the decomposition CEILING climbs slowly\n"
+                      "with depth -- signal is dispersed, not dense", fontsize=10)
+        fig.suptitle("IBM AMLSim generalization test: hardened pipeline on real, "
+                     "out-of-distribution laundering", fontsize=11, y=1.02)
     fig.tight_layout()
     if path:
         fig.savefig(path, dpi=200, bbox_inches="tight")

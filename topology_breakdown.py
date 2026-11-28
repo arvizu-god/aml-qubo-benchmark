@@ -30,10 +30,6 @@ from qubo import signal_alpha
 from solvers import solve
 
 TOPOLOGY_ORDER = ["mixing_pool", "scatter_gather", "smurf_fan", "long_cycle"]
-TOPOLOGY_KIND = {"mixing_pool": "clique (dense)",
-                 "scatter_gather": "layered fan",
-                 "smurf_fan": "aggregation star",
-                 "long_cycle": "cycle (sparse)"}
 # One display name per typology (reviewer C8). CSV keys stay machine keys.
 TYPOLOGY_LABELS = {"scatter_gather": "scatter-gather chain",
                    "mixing_pool": "mixing pool",
@@ -196,12 +192,12 @@ def plot_topology_breakdown(df: pd.DataFrame, path=None):
         ax.bar(x + i * w, means, w, yerr=errs, capsize=3, label=m,
                color=cmap(i % 10))
     ax.set_xticks(x + w * (len(methods) - 1) / 2)
-    ax.set_xticklabels([f"{TYPOLOGY_LABELS[t]}\n({TOPOLOGY_KIND[t]})" for t in topos],
-                       fontsize=9)
+    ax.set_xticklabels([TYPOLOGY_LABELS[t] for t in topos], fontsize=9)
     ax.set_ylabel("recall"); ax.set_ylim(0, 1.05)
     ax.set_title("Per-typology recall: detection is typology-dependent, no objective wins all\n"
-                 "FlowScope owns the clique and cycle (flow-structured); density/degree methods "
-                 "own the fan\n(hub-structured); all weak on the star; the QUBO annealer wins no typology",
+                 "FlowScope owns the mixing pool and long cycle (flow-structured); density/degree "
+                 "methods own the\nscatter-gather chain (hub-structured); all weak on the smurf fan; "
+                 "the QUBO annealer wins no typology",
                  fontsize=9.8)
     ax.legend(frameon=False, ncol=len(methods))
     ax.grid(axis="y", alpha=0.25)
@@ -218,6 +214,10 @@ if __name__ == "__main__":
     ap.add_argument("--objective", default="anomaly", choices=["anomaly", "raw"])
     ap.add_argument("--out-dir", dest="out_dir", default=".",
                     help="output folder (default: current directory, as before)")
+    ap.add_argument("--milp-backend", dest="milp_backend", default="auto",
+                    choices=["auto", "highs", "cbc"],
+                    help="MILP backend (default auto = HiGHS when highspy is "
+                         "installed). The frozen milp rows were made with CBC.")
     args = ap.parse_args()
     from pathlib import Path
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -228,7 +228,8 @@ if __name__ == "__main__":
     # within each typology, not just in aggregate.
     methods = ("topk_degree", "greedy", "milp", "sa", "flowscope")
 
-    df = per_topology_recall(seeds=seeds, methods=methods, objective=args.objective)
+    df = per_topology_recall(seeds=seeds, methods=methods, objective=args.objective,
+                             milp_backend=args.milp_backend)
     df.to_csv(out / "topology_breakdown.csv", index=False)
     print(recall_matrix(df).to_string())
     plot_topology_breakdown(df, out / "fig_topology_breakdown.png")

@@ -315,12 +315,6 @@ def validity_over_seeds(seeds, amount_ratio: float = 4.0,
 # ---------------------------------------------------------------------------
 # 4. FIGURE -- the decomposition-validity result ----------------------------
 # ---------------------------------------------------------------------------
-_KIND_LABEL = {"mixing_pool": "mixing pool\n(clique)",
-               "scatter_gather": "scatter-gather\n(layered fan)",
-               "smurf_fan": "smurf fan\n(aggregation star)",
-               "long_cycle": "long cycle\n(sparse)"}
-
-
 def plot_decomposition_validity(summary: pd.DataFrame, path: str | None = None,
                                 title_extra: str = ""):
     """Grouped bars per typology: best-candidate coverage (can one subproblem hold
@@ -330,9 +324,10 @@ def plot_decomposition_validity(summary: pd.DataFrame, path: str | None = None,
     cycle sits low -- the same density blind spot, now visible at the decomposition
     stage."""
     import matplotlib.pyplot as plt
+    from topology_breakdown import TYPOLOGY_LABELS   # one name per typology (C8)
 
     df = summary.copy()
-    labels = [_KIND_LABEL.get(k, k) for k in df["pattern"]]
+    labels = [TYPOLOGY_LABELS.get(k, k) for k in df["pattern"]]
     x = np.arange(len(df))
     w = 0.38
 

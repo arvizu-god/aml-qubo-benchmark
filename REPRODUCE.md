@@ -5,6 +5,13 @@ This file is the artifact-by-artifact reference for running stages by hand.
 All commands are executed from the repo root; outputs land in `results/` and
 `figures/` (scripts that historically wrote to the root are relocated by
 `reproduce_all.py`; when running by hand, move them as noted).
+Revision outputs (IJDSA major revision) land in `results/revision/` and
+`figures/revision/`; see section 12.
+
+`python reproduce_all.py --quick` is a smoke test of every stage at tiny
+settings. It runs in a scratch copy of the working tree (a new temp folder, or
+`--sandbox DIR`), because the quick variants of sections 1 to 9 write to the
+frozen `results/` and `figures/` paths. `--in-place` restores the old behaviour.
 
 Environment: `pip install -r requirements.txt`. `highspy` is required for
 certified MILP optimality; without it `proved_optimal` is `False` everywhere.
@@ -76,6 +83,9 @@ python sweep_k.py --cells 3 --nseeds 20 --k-mult 0.5 0.75 1.0 1.25 1.5 2.0
 python scaling.py --phases --Ns 20 30 50 80 120 200 300 --nseeds 5 --repeats 3 --sweeps 2500
 ```
 
+Revised Fig. 4 (recall vs N + wall clock by phase, from this CSV):
+`figures/revision/fig4_scaling` (section 12).
+
 ## 5. E2.7 — sampler-family benchmark (classical Ocean samplers)
 
 `results/sampler_benchmark.csv`, `results/sampler_benchmark_summary.csv`,
@@ -88,7 +98,8 @@ python sampler_benchmark.py --full --Ns 20 30 50 80 --nseeds 20 --reads 400 --sw
 
 The shipped frozen CSVs contain the D-Wave Ocean sampler family only. ORBIT
 rows from the challenge phase are permission-gated and are not part of this
-package.
+package. Revised Fig. 5 (the four diagnostic panels, from the summary CSV):
+`figures/revision/fig5_sampler_diagnostics` (section 12).
 
 ## 6. Confidence / diversity (SA)
 
@@ -106,9 +117,17 @@ python run_confidence.py sa       # also writes results/confidence_sa.txt
 `results/topology_breakdown.csv`, `figures/fig_topology_breakdown.png`
 
 ```
-python topology_breakdown.py --nseeds 5
+python topology_breakdown.py --nseeds 20 --milp-backend cbc
 # writes to the repo root; move the CSV to results/ and the PNG to figures/
 ```
+
+The frozen `results/topology_breakdown.csv` has 20 test seeds (100 to 119);
+an earlier version of this file gave `--nseeds 5` (the script default), which
+does not reproduce it. Its milp rows were made with CBC; the script default
+`--milp-backend auto` picks HiGHS when highspy is installed and gives different
+milp rows (15 s incumbents, no proof either way). Revised Fig. 2 (display names,
+random reference 0.40) and its p = 0 / p = 2 version:
+`figures/revision/fig2_typology`, `fig2_typology_p0_p2` (section 12).
 
 ## 8. E2.10 — certified exact-optimum recall
 
@@ -160,12 +179,79 @@ python run_pipeline_demo.py validity --nseeds 20
 python run_pipeline_demo.py alerts sa --seed 100 --reads 400 --sweeps 2500
 ```
 
+## 12. Revision stages (IJDSA major revision)
+
+Every command writes only to `results/revision/` and `figures/revision/`
+(`--smoke` variants: `results/revision/smoke/`, git-ignored). Each is a stage of
+`reproduce_all.py` (stage name in brackets). Full-run times are wall clock on
+the machine in `results/revision/environment_report.txt`, taken from the run
+logs of the committed outputs (envreport and `cost_model.py` timed separately
+on 2026-11-28; that rerun reproduced the three cost CSVs byte for byte); quick
+times are from `reproduce_all.py --quick` on the same machine (2026-11-28; all
+25 stages, 2357 s in total, of which the original `grid` and `mixed` stages
+take 424 s and 1364 s).
+
+Table 4 (paired statistics) is now produced by `stats_clustered.py`
+(`results/revision/paired_stats_clustered.csv`, seed-clustered CIs and the
+seed-level exact Wilcoxon test). The frozen `results/paired_stats_recall.csv`
+and `figures/fig_paired_stats.png` came from the untracked
+`regen_public_figures.py` (instance-level bootstrap) and are superseded.
+
+| Stage | Command | Outputs | Full run | Quick run |
+|---|---|---|---|---|
+| [envreport] C9 | `python environment_check.py --report` | `environment_report.txt` | 3.5 s | 1 s |
+| [stats] C2, C3 | `python stats_clustered.py` | `master_table_corrected.csv`, `master_table_mixed_corrected.csv`, `paired_stats_clustered.csv` (Table 4), `rho_clustered.csv` | 205 s | 37 s |
+| | `python confirm_metric_fix.py` | `confirm_metric_fix.csv` | 445 s | (in stats) |
+| [survival] C1 | `python typology_survival.py` | `typology_survival.csv` | 1.2 s | 1 s |
+| [oracle] C1 | `python oracle_block_score.py` | `oracle_block_score.csv`, `oracle_block_score_summary.csv` | 0.8 s | 1 s |
+| [prepablate] C1, C10 | `python ablate_preprocessing.py` | `ablation_preprocessing.csv`, `ablation_preprocessing_summary.csv` | 4099 s + 2467 s (see note) | 84 s |
+| [exacttypo] C1, C2 | `python exact_optimum_recall.py --typology T --p P --ties` for (long_cycle, 0), (long_cycle, 2), (mixing_pool, 0), (mixing_pool, 2), (scatter_gather, 0); then `python exact_optimum_typology_summary.py` | `exact_optimum_recall_<T>_p<P>{,_paired,_surrogate}.csv`, `exact_optimum_typology_{long,summary,pooled}.csv` | 929 s | 24 s |
+| [cost] C4 | `python benchmark_mixed_rerun.py` | `benchmark_mixed_sa_rerun.csv` | 1286 s | 35 s |
+| | `python benchmark_mixed_rerun.py --p 0 --methods greedy local_search sa topk_degree flowscope --out results/revision/benchmark_mixed_p0.csv` | `benchmark_mixed_p0.csv` | 1220 s | (not in quick) |
+| | `python cost_model.py --sa-rerun --p0` | `cost_instances.csv`, `cost_frontier.csv`, `cost_sensitivity.csv`, `figures/revision/fig_cost_{frontier,sensitivity}{,_frozen,_p0}.{pdf,png}` | 9.1 s | (in cost) |
+| [revfigs] C7, C8, C3, C10 | `python revision_figures.py` | `figures/revision/fig2_typology`, `fig2_typology_p0_p2`, `fig3_paired_stats`, `fig4_scaling`, `fig5_sampler_diagnostics`, `fig_amlsim_generalization` (each `.pdf` + `.png`), `revision_figures_data.csv` | 6.6 s | 4 s |
+
+Notes.
+
+- `ablate_preprocessing.py` was run in two steps: the full grid (8 p x epsilon
+  conditions, 20 test seeds, milp on HiGHS, 4099 s), then the milp rows again
+  on CBC (`--methods milp --update`, 2467 s; CLAUDE.md F14). Its default
+  `--milp-backend` is now `cbc`, so a single `python ablate_preprocessing.py`
+  gives the committed table; that single command has not been timed.
+- p = 0 and epsilon = 0 rows (ablation, exact study, `benchmark_mixed_p0.csv`)
+  are explicit ablations of the frozen preprocessing.
+- `revision_figures.py` reads only CSVs (no solves): `results/scaling_results.csv`
+  (Fig. 4), `results/sampler_benchmark_summary.csv` (Fig. 5),
+  `results/topology_breakdown.csv` and
+  `results/revision/ablation_preprocessing_summary.csv` (Fig. 2),
+  `results/revision/paired_stats_clustered.csv` (Fig. 3),
+  `ibm_results/ibm_results.csv` and `ibm_candidate_recall.csv` (AMLSim figure).
+- Display names: typologies use `topology_breakdown.TYPOLOGY_LABELS` (mixing
+  pool, scatter-gather chain, smurf fan, long cycle, legitimate dense
+  community); the AMLSim figure shows "density pipeline (SA)". CSV keys and
+  columns are unchanged (the `method` key in `ibm_results*.csv` stays
+  "density pipeline (QUBO)").
+
+Smoke commands (the quick stage runs these):
+
+```
+python environment_check.py --report
+python stats_clustered.py --smoke --nseeds 2
+python confirm_metric_fix.py --smoke
+python typology_survival.py --smoke
+python oracle_block_score.py --smoke
+python ablate_preprocessing.py --smoke
+python exact_optimum_recall.py --typology long_cycle --p 0 --ties --smoke   # x 5 configs
+python exact_optimum_typology_summary.py --smoke
+python benchmark_mixed_rerun.py --smoke
+python cost_model.py --smoke
+python revision_figures.py --smoke
+```
+
 ## Known gaps (tracked for the journal release)
 
-Two manuscript figures currently have no standalone regeneration script and
-ship as frozen artifacts only: `figures/fig_paired_stats.png` (with
-`results/paired_stats_recall.csv`) and `figures/fig_epsilon_leak.png`. The
-pipeline schematics `fig1_pipeline.png` / `fig2_methods.png` are produced by
-the plotting functions in `figures.py` but likewise lack a driver script.
-These will gain scripts (or be regenerated into the standard flow) before the
-journal submission.
+`figures/fig_epsilon_leak.png` has no standalone regeneration script and
+ships as a frozen artifact only. The pipeline schematics `fig1_pipeline.png` /
+`fig2_methods.png` are produced by the plotting functions in `figures.py` but
+lack a driver script. `figures/fig_paired_stats.png` is superseded by
+`figures/revision/fig3_paired_stats` (section 12).

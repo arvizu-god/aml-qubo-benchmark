@@ -21,14 +21,44 @@ order, using the exact frozen commands from the APS OS runbook:
     pipeline   decomposition-validity + ranked-alert demo
     ablate     E2.12 decomposition ablation (flow/random/component/full arms)
 
+Revision stages (IJDSA major revision; outputs in results/revision/ and
+figures/revision/, never in the frozen results/ or figures/ files):
+
+    envreport  C9  hardware + package versions (environment_check --report)
+    stats      C2, C3  corrected master tables, seed-clustered paired statistics
+               (Table 4), metric-fix confirmation
+    survival   C1  per-typology weight survival through Eq. (3)
+    oracle     C1  oracle score of each planted block vs the found set
+    prepablate C1, C10  preprocessing ablation (p x epsilon) + random reference
+    exacttypo  C1, C2  exact-optimum study by typology (+ summary tables)
+    cost       C4  mixed-family reruns (sa at p = 2, five methods at p = 0),
+               cost model, frontier, sensitivity
+    revfigs    C7, C8, C3, C10  revision figures 2 to 5 + AMLSim relabel
+
 Modes
 -----
     python reproduce_all.py --quick    # smoke run, minutes: tiny seeds/reads.
                                        # Confirms every script executes end to
                                        # end. Numbers will NOT match the paper.
+                                       # Runs in a scratch copy of the repo
+                                       # (see Sandbox) so the frozen results/
+                                       # and figures/ files are never touched.
     python reproduce_all.py --full     # paper-grade run, many hours (the E1
                                        # grid alone is ~30x the quick run; MILP
                                        # at N=100 dominates the wall clock).
+
+Sandbox
+-------
+The quick variants of the original stages write to the frozen paths
+(results/benchmark_results.csv, results/scaling_results.csv, ...). --quick
+therefore copies the working tree (tracked and untracked-but-not-ignored files,
+plus ibm/*.csv when present) to a scratch folder and runs there:
+
+    python reproduce_all.py --quick                       # temp folder, kept
+    python reproduce_all.py --quick --sandbox D:/scratch/rq
+    python reproduce_all.py --quick --in-place            # old behaviour:
+                                                          # overwrites frozen files
+    python reproduce_all.py --full --sandbox D:/scratch/rf  # full run, copy
 
 Stage selection
 ---------------
@@ -46,8 +76,10 @@ The IBM stage needs the (non-redistributed) AMLSim CSVs in `ibm/`; see
 `ibm/README.md`. The stage is skipped automatically when they are absent.
 
 All outputs land in `results/` and `figures/` (plus `ibm_results/` for the
-IBM stage). Scripts that historically wrote to the repo root are relocated
-automatically after they finish.
+IBM stage, and results/revision/, figures/revision/ for the revision stages;
+quick revision stages write to results/revision/smoke/). Scripts that
+historically wrote to the repo root are relocated automatically after they
+finish.
 """
 from __future__ import annotations
 
@@ -55,11 +87,13 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 PY = sys.executable
 ROOT = Path(__file__).resolve().parent
+WORK = ROOT          # where stages run; a sandbox copy unless --in-place
 
 
 # ---------------------------------------------------------------------------
@@ -128,7 +162,9 @@ def _stages():
     conf_move = {"fig_confidence_sa.png": "figures/",
                  "fig_diversity_sa.png": "figures/"}
 
-    topo_full = [[PY, "topology_breakdown.py", "--nseeds", "5"]]
+    # the frozen results/topology_breakdown.csv has 20 test seeds
+    topo_full = [[PY, "topology_breakdown.py", "--nseeds", "20",
+                  "--milp-backend", "cbc"]]
     topo_quick = [[PY, "topology_breakdown.py", "--nseeds", "2"]]
     topo_move = {"topology_breakdown.csv": "results/",
                  "fig_topology_breakdown.png": "figures/"}
@@ -172,6 +208,49 @@ def _stages():
         [PY, "verify_exact.py", "--N", "14", "--n", "5", "--time-limit", "20"],
     ]
 
+    # ---- revision stages (results/revision/, figures/revision/) -------------
+    env_cmds = [[PY, "environment_check.py", "--report"]]
+
+    stats_full = [[PY, "stats_clustered.py"],
+                  [PY, "confirm_metric_fix.py"]]
+    stats_quick = [[PY, "stats_clustered.py", "--smoke", "--nseeds", "2"],
+                   [PY, "confirm_metric_fix.py", "--smoke"]]
+
+    surv_full = [[PY, "typology_survival.py"]]
+    surv_quick = [[PY, "typology_survival.py", "--smoke"]]
+
+    oracle_full = [[PY, "oracle_block_score.py"]]
+    oracle_quick = [[PY, "oracle_block_score.py", "--smoke"]]
+
+    # milp rows use CBC (ablate_preprocessing default, F14)
+    pabl_full = [[PY, "ablate_preprocessing.py"]]
+    pabl_quick = [[PY, "ablate_preprocessing.py", "--smoke"]]
+
+    exact_configs = [("long_cycle", "0"), ("long_cycle", "2"),
+                     ("mixing_pool", "0"), ("mixing_pool", "2"),
+                     ("scatter_gather", "0")]
+    etypo_full = [[PY, "exact_optimum_recall.py", "--typology", t, "--p", p,
+                   "--ties"] for t, p in exact_configs] \
+        + [[PY, "exact_optimum_typology_summary.py"]]
+    etypo_quick = [[PY, "exact_optimum_recall.py", "--typology", t, "--p", p,
+                    "--ties", "--smoke"] for t, p in exact_configs] \
+        + [[PY, "exact_optimum_typology_summary.py", "--smoke"]]
+
+    cost_full = [
+        [PY, "benchmark_mixed_rerun.py"],
+        [PY, "benchmark_mixed_rerun.py", "--p", "0", "--methods", "greedy",
+         "local_search", "sa", "topk_degree", "flowscope",
+         "--out", "results/revision/benchmark_mixed_p0.csv"],
+        [PY, "cost_model.py", "--sa-rerun", "--p0"],
+    ]
+    cost_quick = [[PY, "benchmark_mixed_rerun.py", "--smoke"],
+                  # 2 seeds: the quick `mixed` stage leaves a 2-seed
+                  # results/benchmark_mixed.csv in the sandbox
+                  [PY, "cost_model.py", "--smoke", "--nseeds", "2"]]
+
+    rfig_full = [[PY, "revision_figures.py"]]
+    rfig_quick = [[PY, "revision_figures.py", "--smoke"]]
+
     return [
         ("check",      "environment smoke test",
          [[PY, "environment_check.py"]], [[PY, "environment_check.py"]], {}),
@@ -207,20 +286,56 @@ def _stages():
          pipe_full, pipe_quick, {}),
         ("ablate",     "E2.12 decomposition ablation (flow/random/component/full)",
          ablate_full, ablate_quick, {}),
+        # ---- revision stages ----
+        ("envreport",  "C9 environment report (hardware, versions)",
+         env_cmds, env_cmds, {}),
+        ("stats",      "C2/C3 corrected tables, seed-clustered stats (Table 4)",
+         stats_full, stats_quick, {}),
+        ("survival",   "C1 per-typology weight survival through Eq. (3)",
+         surv_full, surv_quick, {}),
+        ("oracle",     "C1 oracle block score",
+         oracle_full, oracle_quick, {}),
+        ("prepablate", "C1/C10 preprocessing ablation + random reference",
+         pabl_full, pabl_quick, {}),
+        ("exacttypo",  "C1/C2 exact-optimum study by typology",
+         etypo_full, etypo_quick, {}),
+        ("cost",       "C4 mixed reruns + cost model",
+         cost_full, cost_quick, {}),
+        ("revfigs",    "C7/C8 revision figures 2-5 + AMLSim relabel",
+         rfig_full, rfig_quick, {}),
     ]
 
 
 # ---------------------------------------------------------------------------
 def _run(cmd: list[str]) -> None:
     print(f"\n$ {' '.join(cmd)}", flush=True)
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=WORK, check=True)
+
+
+def _make_sandbox(dest: Path) -> Path:
+    """Copy the working tree (git-tracked + untracked-but-not-ignored files, as
+    they are on disk) and ibm/*.csv (git-ignored AMLSim data, if present) to
+    `dest`. Results and figures come along, so stages that read frozen CSVs
+    still find them; everything written lands in the copy."""
+    ls = subprocess.run(["git", "ls-files", "--cached", "--others",
+                         "--exclude-standard"], cwd=ROOT, check=True,
+                        capture_output=True, text=True).stdout.splitlines()
+    files = [f for f in ls if (ROOT / f).is_file()]
+    files += [p.relative_to(ROOT).as_posix() for p in (ROOT / "ibm").glob("*.csv")]
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in dict.fromkeys(files):
+        d = dest / f
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / f, d)
+    print(f"sandbox: copied {len(files)} files to {dest}")
+    return dest
 
 
 def _relocate(moves: dict[str, str]) -> None:
     for src, dstdir in moves.items():
-        s = ROOT / src
+        s = WORK / src
         if s.exists():
-            d = ROOT / dstdir
+            d = WORK / dstdir
             d.mkdir(parents=True, exist_ok=True)
             shutil.move(str(s), str(d / s.name))
             print(f"  moved {src} -> {dstdir}{s.name}")
@@ -247,6 +362,12 @@ if __name__ == "__main__":
                     help="continue past a failing stage")
     ap.add_argument("--list", action="store_true",
                     help="list stages and exit")
+    ap.add_argument("--sandbox", metavar="DIR", default=None,
+                    help="run in a copy of the working tree at DIR (default "
+                         "for --quick: a new temp folder)")
+    ap.add_argument("--in-place", dest="in_place", action="store_true",
+                    help="--quick only: run in the repo itself (overwrites the "
+                         "frozen results/ and figures/ files)")
     args = ap.parse_args()
 
     stages = _stages()
@@ -268,15 +389,26 @@ if __name__ == "__main__":
                 if (not args.only or s[0] in args.only)
                 and s[0] not in args.skip]
 
-    print(f"mode: {'quick' if args.quick else 'full'}   "
+    if args.in_place and args.sandbox:
+        ap.error("--in-place and --sandbox exclude each other")
+    if args.sandbox or (args.quick and not args.in_place):
+        dest = Path(args.sandbox) if args.sandbox else \
+            Path(tempfile.mkdtemp(prefix="reproduce_quick_"))
+        if dest.resolve() == ROOT:
+            ap.error("--sandbox must not be the repository itself")
+        WORK = _make_sandbox(dest.resolve())
+
+    print(f"mode: {'quick' if args.quick else 'full'}   workdir: {WORK}\n"
           f"stages: {', '.join(s[0] for s in selected)}")
 
     failures: list[str] = []
+    timings: list[tuple[str, float, str]] = []
     t_all = time.perf_counter()
     for name, desc, full_cmds, quick_cmds, moves in selected:
-        if name == "ibm" and not (ROOT / "ibm" / "transactions.csv").exists():
+        if name == "ibm" and not (WORK / "ibm" / "transactions.csv").exists():
             print(f"\n== {name}: SKIPPED (ibm/transactions.csv absent; the "
                   "AMLSim data are not redistributed -- see ibm/README.md)")
+            timings.append((name, 0.0, "skipped"))
             continue
         print(f"\n{'=' * 74}\n== {name}: {desc}\n{'=' * 74}")
         t0 = time.perf_counter()
@@ -285,17 +417,22 @@ if __name__ == "__main__":
                 _run(cmd)
             _relocate(moves)
             print(f"== {name}: done ({time.perf_counter() - t0:.0f}s)")
+            timings.append((name, time.perf_counter() - t0, "ok"))
         except subprocess.CalledProcessError as e:
             print(f"== {name}: FAILED (exit {e.returncode})")
             failures.append(name)
+            timings.append((name, time.perf_counter() - t0, "FAILED"))
             if not args.keep_going:
                 sys.exit(f"\nstopped at failing stage '{name}'. "
                          "Re-run with --keep-going to continue past failures.")
 
     dt = time.perf_counter() - t_all
+    print("\nstage timings:")
+    for name, sec, status in timings:
+        print(f"  {name:<11} {sec:8.0f} s  {status}")
     if failures:
         sys.exit(f"\ncompleted with failures: {', '.join(failures)}  "
                  f"({dt:.0f}s)")
     print(f"\nall selected stages completed ({dt:.0f}s). "
-          "Outputs: results/, figures/"
-          + (", ibm_results/" if (ROOT / 'ibm_results').exists() else ""))
+          f"Outputs under {WORK}: results/, figures/"
+          + (", ibm_results/" if (WORK / 'ibm_results').exists() else ""))
