@@ -43,8 +43,16 @@ is `True`.
 `figures/fig_phase_mixed_recall.png`, `figures/fig_phase_mixed_f1.png`
 
 ```
-python benchmark_run.py --full --instance-family mixed --reads 250 --sweeps 1500 --repeats 3
+python benchmark_run.py --full --instance-family mixed --reads 200 --sweeps 1200 --repeats 3
 ```
+
+The frozen `results/benchmark_mixed.csv` was made with SA reads 200, sweeps 1200 and
+3 repeats (the `benchmark_run.py` CLI defaults). An earlier version of this file gave
+`--reads 250 --sweeps 1500`; those settings do not reproduce the frozen SA rows. Checked
+2026-11-28 on cell ratio 1, decoys 2, seed 100: objective_best and mean recall match only
+at 200/1200 among 250/1500, 200/1200, 300/2000 and 400/2500. The full 160-instance SA
+rerun at 200/1200 (`benchmark_mixed_rerun.py`) reproduces recall and objective_best on
+160/160 rows.
 
 ## 3. Sweeps
 
