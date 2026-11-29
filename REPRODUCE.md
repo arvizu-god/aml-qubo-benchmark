@@ -212,6 +212,7 @@ and `figures/fig_paired_stats.png` came from the untracked
 | [revfigs] C7, C8, C3, C10 | `python revision_figures.py` | `figures/revision/fig2_typology`, `fig2_typology_p0_p2`, `fig3_paired_stats`, `fig4_scaling`, `fig5_sampler_diagnostics`, `fig_amlsim_generalization`, `fig_leak_rev` (Fig. 7), `fig_mixed_rev` (Fig. 8), `fig_amlsim_windows_rev` (Fig. 11), `fig_alpha_rev` (Fig. 12), `fig_k_rev` (Fig. 13) (each `.pdf` + `.png`), `revision_figures_data.csv` | 12 s | 7 s |
 | [fig1] C7, C8 | `python fig1_pipeline.py --nseeds 5` | `figures/revision/fig1_v2.{pdf,png}` (legacy pipeline), `results/revision/fig1_v2_rounds.csv` (per-round statistics, SA seeds 0 to 4; seed 0 is drawn) | 48 s | 2 s |
 | | `python fig1_pipeline.py --pipeline frozen --nseeds 5` | `figures/revision/fig1_v3.{pdf,png}` (paper Fig. 1), `results/revision/fig1_v3_rounds.csv` | 50 s | 2 s |
+| [supp] C7, C8 | `python supp_figures.py --nseeds 20` | `figures/revision/figS1_inclusion.{pdf,png}`, `figS2_elite_sets.{pdf,png}` (Online Resource 1, seed 100 drawn), `results/revision/supp_elite_sets.csv`, `supp_inclusion.csv` (test seeds 100 to 119) | ~220 s (est., 11 s per seed) | 3 s |
 | [cost] C8 | `python cost_model.py --sa-rerun --figure-only fig_cost_sensitivity` | redraws `figures/revision/fig_cost_sensitivity` (Fig. 10) only, writes no CSV, checks the map against `cost_sensitivity.csv` (not a stage; the full `cost` stage draws it too) | 7 s | |
 
 Notes.
@@ -242,6 +243,15 @@ Notes.
   preprocessing (robust normalization, epsilon = 0.05, W~ of Eq. (3) with
   p = 2), a layout by planted typology, and draws the top 10% of W~ pairs.
   Round statistics vary with the SA seed (see the CSVs).
+- Online Resource 1 Figs. S1-S2 (`supp_figures.py`) rerun the solve of
+  `regen_confidence_sa.py` (grid cell amount ratio 2, density 0.10, one
+  legitimate dense community, test seed 100; SA 400 reads x 2500 sweeps,
+  elite = distinct feasible sets in the lowest-energy 10%) and redraw the
+  submitted `figures/fig_confidence_sa.png` / `fig_diversity_sa.png` in the
+  revision style. Seed 100 gives the same 41 elite sets and energies as the
+  frozen figures. `results/confidence_sa.txt` (51 elites, recall 0.367) comes
+  from `run_confidence.py`, a different SA configuration, and is not the
+  source of those figures.
 - Display names and method colours come from `labels.py` (reviewer C8):
   methods FlowScope, Top-$k$ degree, Greedy, Local search, MILP, SA;
   typologies from `topology_breakdown.TYPOLOGY_LABELS` (mixing pool,
@@ -268,6 +278,7 @@ python benchmark_mixed_rerun.py --smoke
 python cost_model.py --smoke
 python revision_figures.py --smoke
 python fig1_pipeline.py --smoke
+python supp_figures.py --smoke
 ```
 
 ## Known gaps (tracked for the journal release)
