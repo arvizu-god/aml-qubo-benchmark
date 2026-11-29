@@ -36,6 +36,8 @@ figures/revision/, never in the frozen results/ or figures/ files):
     revfigs    C7, C8, C3, C10  revision figures 2 to 5, AMLSim relabel, and the
                remaining figures with the labels.py names (preprocessing leak,
                mixed family, AMLSim windows, alpha, k sweep); CSVs only
+    fig1       C7, C8  Fig. 1 pipeline illustration rerun in the current
+               environment (fig1_v2; SA deflation on the data/ toy)
 
 Modes
 -----
@@ -255,6 +257,9 @@ def _stages():
     # 12, 13) from the frozen sweep CSVs; the cost stage draws Fig. 10.
     rfig_full = [[PY, "revision_figures.py"]]
     rfig_quick = [[PY, "revision_figures.py", "--smoke"]]
+    # Fig. 1 v2: reruns the SA deflation on the data/ toy (not a CSV redraw)
+    fig1_full = [[PY, "fig1_pipeline.py", "--nseeds", "5"]]
+    fig1_quick = [[PY, "fig1_pipeline.py", "--smoke"]]
 
     return [
         ("check",      "environment smoke test",
@@ -308,6 +313,8 @@ def _stages():
          cost_full, cost_quick, {}),
         ("revfigs",    "C7/C8 revision figures 2-5, 7, 8, 11-13 + AMLSim relabel",
          rfig_full, rfig_quick, {}),
+        ("fig1",       "C7/C8 Fig. 1 pipeline illustration, current environment",
+         fig1_full, fig1_quick, {}),
     ]
 
 
