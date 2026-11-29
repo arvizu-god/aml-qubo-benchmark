@@ -37,7 +37,8 @@ figures/revision/, never in the frozen results/ or figures/ files):
                remaining figures with the labels.py names (preprocessing leak,
                mixed family, AMLSim windows, alpha, k sweep); CSVs only
     fig1       C7, C8  Fig. 1 pipeline illustration rerun in the current
-               environment (fig1_v2; SA deflation on the data/ toy)
+               environment (SA deflation on the data/ toy): fig1_v2 on the
+               legacy G' (global-max), fig1_v3 on the frozen W~ (paper Fig. 1)
 
 Modes
 -----
@@ -258,8 +259,10 @@ def _stages():
     rfig_full = [[PY, "revision_figures.py"]]
     rfig_quick = [[PY, "revision_figures.py", "--smoke"]]
     # Fig. 1 v2: reruns the SA deflation on the data/ toy (not a CSV redraw)
-    fig1_full = [[PY, "fig1_pipeline.py", "--nseeds", "5"]]
-    fig1_quick = [[PY, "fig1_pipeline.py", "--smoke"]]
+    fig1_full = [[PY, "fig1_pipeline.py", "--nseeds", "5"],
+                 [PY, "fig1_pipeline.py", "--pipeline", "frozen", "--nseeds", "5"]]
+    fig1_quick = [[PY, "fig1_pipeline.py", "--smoke"],
+                  [PY, "fig1_pipeline.py", "--pipeline", "frozen", "--smoke"]]
 
     return [
         ("check",      "environment smoke test",

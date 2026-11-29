@@ -1,42 +1,56 @@
-"""Fig. 1 (pipeline illustration) redrawn in the current environment: fig1_v2.
+"""Fig. 1 (pipeline illustration) in the current environment: fig1_v2, fig1_v3.
 
 Purpose
 -------
 Reviewer C8 (one name per typology) and C7 (figure style). The frozen
 figures/fig1_pipeline.png has no driver script and its per-round statistics do
 not reproduce in the current environment (SA deflation is seed- and
-version-dependent; CLAUDE.md, C8 note). This script reruns the same pipeline
-(figures.figure_pipeline: planted typologies -> raw graph -> G' -> SA
-deflation rounds -> cumulative) and draws it in the revision style. Its round
+version-dependent; CLAUDE.md, C8 note). This script reruns the pipeline of
+figures.figure_pipeline (planted typologies -> raw graph -> weighted graph ->
+SA deflation rounds -> cumulative) and draws it in the revision style. Its round
 statistics are new numbers, written to a CSV and printed, not taken from the
-frozen figure.
+frozen figure. Two pipelines:
 
-Settings (defaults; the run.py / deflation.extract_multiple pipeline)
+  legacy (default, fig1_v2): the submitted figure's pipeline. SA runs on the G'
+      weights with global-max normalization (run.py default), not on W~.
+  frozen (--pipeline frozen, fig1_v3; the paper's Fig. 1 from 2026-11-29): the
+      frozen preprocessing of the benchmark (benchmark.make_instance): robust
+      normalization, epsilon = 0.05, W~ = anomaly.build_anomaly_matrix
+      (directionality, agg max, p = 2). SA runs on W~, as in sa_solve
+      (build_qubo + signal_alpha). Explicitly NOT an ablation.
+
+Settings (both pipelines)
   instance   data/ (data_generator.load_toy): the saved 100-account toy with the
              four illicit typologies (39 illicit accounts); the only instance
              found that reproduces the frozen round 1 (mixing pool, w 8.3)
-  G'         build_gprime(epsilon=0.05, normalize=True, norm="global_max"):
-             the normalization the frozen figure used (run.py default), NOT the
-             robust normalization of the benchmark pipeline (--norm robust)
-  solver     k = 8, 4 rounds, SA 300 reads x 2500 sweeps, SA seed 0 (+ round)
+  solver     k = 8, 4 rounds (deflation.extract_multiple: each round selects k
+             of the remaining accounts and removes them), SA 300 reads x 2500
+             sweeps, SA seed 0 (+ round), alpha = signal_alpha per round
   noise      a round is "noise" if its induced weight < 0.05 x round 1's
-  layout     figures.shared_layout (spring layout over G' edges, seed 0)
+  layout     legacy: figures.shared_layout (spring layout over G' edges, seed 0)
+             frozen: typology_layout (honest-background accounts on the outer
+             circle, each planted typology on its own small circle; depends on
+             the labels only). W~ is positive on 4471 pairs, so panel (c) and
+             the background edges show the top --top-frac (10%) of pairs.
 
-Panels: (a) planted typologies, (b) raw transaction graph, (c) flow-aware G',
-(d)-(g) round 1-4, (h) all rounds. No titles, no statistics in the figure.
+Panels: (a) planted typologies, (b) raw transaction graph, (c) flow-aware G'
+(legacy) or reweighted W~ (frozen), (d)-(g) round 1-4, (h) all rounds. No
+titles, no statistics in the figure.
 
 Inputs   data/transactions.csv, data/labels.csv
-Outputs  <out-dir>/<stem>.{pdf,png}            default figures/revision/fig1_v2
-         <csv>                                default results/revision/fig1_v2_rounds.csv
+Outputs  <out-dir>/<stem>.{pdf,png}     figures/revision/fig1_v2 | fig1_v3
+         <csv>                         results/revision/<stem>_rounds.csv
              long format, one row per (SA seed, round) plus one 'cumulative'
              row per SA seed: matched typology, flagged, TP, FP, missed,
-             recall, induced weight, noise flag. Only SA seed --sa-seed is drawn.
+             recall, induced weight (on the matrix the SA solved), noise flag;
+             frozen also: pipeline, p, members (planted kind counts in the
+             round). Only SA seed --sa-seed is drawn.
 
 Usage
 -----
-    python fig1_pipeline.py --smoke        # 50 reads x 300 sweeps, smoke dir
-    python fig1_pipeline.py                # fig1_v2 + CSV (one SA seed)
-    python fig1_pipeline.py --nseeds 5     # also tabulate SA seeds 1..4 (CSV only)
+    python fig1_pipeline.py --smoke                    # 50 reads x 300 sweeps, smoke dir
+    python fig1_pipeline.py --nseeds 5                 # fig1_v2 + CSV, SA seeds 0..4
+    python fig1_pipeline.py --pipeline frozen --nseeds 5   # fig1_v3 + CSV
 """
 from __future__ import annotations
 
@@ -84,13 +98,39 @@ def round_table(toy, tagged, sa_seed):
     return pd.DataFrame(rows), union, floor
 
 
-def draw(toy, G, Gp, tagged, union, floor, outdir, stem):
+TYPO_CENTERS = {"mixing_pool": (-0.42, 0.40), "scatter_gather": (0.42, 0.40),
+                "smurf_fan": (-0.42, -0.40), "long_cycle": (0.42, -0.40)}
+
+
+def typology_layout(toy):
+    """Schematic layout: honest-background accounts on the unit circle, each
+    planted typology on a small circle around a fixed centre (account-id order).
+    Positions depend only on the labels, never on weights or solver output."""
+    pos = {}
+    honest = sorted(a for a, k in toy.pattern_of.items() if k not in TYPO_CENTERS)
+    for i, a in enumerate(honest):
+        t = 2 * np.pi * i / len(honest) + np.pi / 2
+        pos[a] = np.array([np.cos(t), np.sin(t)])
+    for kind, (cx, cy) in TYPO_CENTERS.items():
+        accts = sorted(a for a, k in toy.pattern_of.items() if k == kind)
+        r = 0.07 * np.sqrt(len(accts))
+        for i, a in enumerate(accts):
+            t = 2 * np.pi * i / len(accts) + np.pi / 2
+            pos[a] = np.array([cx + r * np.cos(t), cy + r * np.sin(t)])
+    return pos
+
+
+def draw(toy, G, Gp, tagged, union, floor, outdir, stem,
+         panel_c="(c) flow-aware $G'$", layout="spring"):
+    """Gp: the undirected graph drawn in panel (c) and as background edges of
+    (d)-(h) (G' itself, or the top W~ pairs). layout: "spring" =
+    figures.shared_layout over Gp (fig1_v2); "typology" = typology_layout."""
     import networkx as nx
     from matplotlib.patches import Patch
     from cost_model import _style
     from figures import DET, PATTERN_COLORS, shared_layout
     plt = _style()
-    pos = shared_layout(toy, Gp, 0)
+    pos = shared_layout(toy, Gp, 0) if layout == "spring" else typology_layout(toy)
     nodes = list(range(toy.params.N))
     ill = set(toy.illicit_accounts)
     ns, lw = 9, 0.25
@@ -114,6 +154,8 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem):
     def detection(ax, S, show_missed):
         nx.draw_networkx_edges(G=Gp, ax=ax, pos=pos, edge_color="#e6e6e6", width=0.3)
         inner = [(u, v) for u, v in Gp.edges() if u in S and v in S]
+        if show_missed and layout == "typology":
+            inner = []          # (h): no internal-pair highlight on the union
         if inner:
             nx.draw_networkx_edges(G=Gp, ax=ax, pos=pos, edgelist=inner,
                                    edge_color=DET["tp"], width=0.8, alpha=0.7)
@@ -137,7 +179,7 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem):
         detection(ax[3 + i], set(rd["S"]), show_missed=False)
     detection(ax[3 + len(tagged)], union, show_missed=True)
     titles = (["(a) planted typologies", "(b) raw transaction graph",
-               "(c) flow-aware $G'$"]
+               panel_c]
               + [f"({chr(100 + i)}) round {i + 1}" for i in range(len(tagged))]
               + [f"({chr(100 + len(tagged))}) all rounds"])
     for a, t in zip(ax, titles):
@@ -174,17 +216,33 @@ def main():
     ap.add_argument("--sa-seed", dest="sa_seed", type=int, default=0)
     ap.add_argument("--reads", type=int, default=300)
     ap.add_argument("--sweeps", type=int, default=2500)
-    ap.add_argument("--norm", default="global_max", choices=["global_max", "robust"])
+    ap.add_argument("--pipeline", default="legacy", choices=["legacy", "frozen"],
+                    help="legacy: SA on G' (fig1_v2); frozen: SA on W~ = Eq. (3) "
+                         "reweighting of the robust G' (fig1_v3)")
+    ap.add_argument("--norm", default=None, choices=["global_max", "robust"],
+                    help="G' normalization (default: global_max for legacy, "
+                         "robust for frozen)")
+    ap.add_argument("--p", type=float, default=2.0,
+                    help="Eq. (3) directionality exponent (frozen pipeline)")
+    ap.add_argument("--top-frac", dest="top_frac", type=float, default=0.10,
+                    help="frozen pipeline: share of positive W~ pairs (largest "
+                         "weights) drawn and used for the layout")
     ap.add_argument("--out-dir", dest="out_dir", default=None)
-    ap.add_argument("--stem", default="fig1_v2")
+    ap.add_argument("--stem", default=None,
+                    help="default fig1_v2 (legacy) / fig1_v3 (frozen)")
     ap.add_argument("--csv", default=None)
     args = ap.parse_args()
+    frozen = args.pipeline == "frozen"
+    if args.norm is None:
+        args.norm = "robust" if frozen else "global_max"
+    if args.stem is None:
+        args.stem = "fig1_v3" if frozen else "fig1_v2"
     if args.smoke:
         args.reads, args.sweeps = 50, 300
     outdir = Path(args.out_dir or ("results/revision/smoke" if args.smoke
                                    else "figures/revision"))
-    csv = Path(args.csv or ("results/revision/smoke/fig1_v2_rounds.csv" if args.smoke
-                            else "results/revision/fig1_v2_rounds.csv"))
+    rdir = "results/revision/smoke" if args.smoke else "results/revision"
+    csv = Path(args.csv or f"{rdir}/{args.stem}_rounds.csv")
     outdir.mkdir(parents=True, exist_ok=True)
     csv.parent.mkdir(parents=True, exist_ok=True)
     import logging
@@ -196,11 +254,32 @@ def main():
     toy = load_toy("data")
     G = build_network(toy.transactions, toy.labels, toy.roles, toy.pattern_of)
     Gp = build_gprime(G, epsilon=EPS, normalize=True, norm=args.norm)
-    W = weight_matrix(Gp, toy.params.N)
-    print(f"instance data/: N={toy.params.N}, illicit={len(toy.illicit_accounts)}, "
+    N = toy.params.N
+    if frozen:
+        import networkx as nx
+        from anomaly import build_anomaly_matrix
+        W = build_anomaly_matrix(G, Gp, N, mode="directionality", p=args.p)
+        iu = np.triu_indices(N, 1)
+        pos_w = W[iu][W[iu] > 0]
+        thr = float(np.quantile(pos_w, 1.0 - args.top_frac))
+        Gdisp = nx.Graph()
+        Gdisp.add_nodes_from(range(N))
+        Gdisp.add_edges_from((int(i), int(j), {"weight": W[i, j]})
+                             for i, j in zip(*iu) if W[i, j] >= thr)
+        panel_c = r"(c) reweighted $\widetilde{W}$"
+        disp = (f"W~ (Eq. (3), directionality, agg max, p={args.p:g}): "
+                f"{pos_w.size} positive pairs; drawn/layout: "
+                f"{Gdisp.number_of_edges()} pairs with W~ >= {thr:.4f} "
+                f"(top {args.top_frac:.0%})")
+    else:
+        W = weight_matrix(Gp, N)
+        Gdisp, panel_c = Gp, "(c) flow-aware $G'$"
+        disp = "objective: G' weights"
+    print(f"instance data/: N={N}, illicit={len(toy.illicit_accounts)}, "
           f"G edges={G.number_of_edges()}, G' edges={Gp.number_of_edges()} "
           f"(norm={args.norm}, eps={EPS}); SA {args.reads} reads x "
-          f"{args.sweeps} sweeps, k={K}, {ROUNDS} rounds")
+          f"{args.sweeps} sweeps, k={K}, {ROUNDS} rounds; pipeline={args.pipeline}")
+    print("  " + disp)
 
     tabs = []
     for sd in range(args.sa_seed, args.sa_seed + max(1, args.nseeds)):
@@ -208,10 +287,17 @@ def main():
         tab, union, floor = round_table(toy, tagged, sd)
         tab.insert(0, "instance", "data")
         tab.insert(1, "norm", args.norm)
+        if frozen:
+            tab.insert(2, "pipeline", "frozen")
+            tab.insert(3, "p", args.p)
+            tab["members"] = [";".join(f"{k}={v}" for k, v in
+                                       sorted(rd["pattern_members_in_block"].items()))
+                              for rd in tagged] + [""]
         tab["reads"], tab["sweeps"] = args.reads, args.sweeps
         tabs.append(tab)
         if sd == args.sa_seed:
-            draw(toy, G, Gp, tagged, union, floor, outdir, args.stem)
+            draw(toy, G, Gdisp, tagged, union, floor, outdir, args.stem,
+                 panel_c=panel_c, layout="typology" if frozen else "spring")
     out = pd.concat(tabs, ignore_index=True)
     out.to_csv(csv, index=False)
     show = out.copy()

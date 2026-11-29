@@ -210,7 +210,8 @@ and `figures/fig_paired_stats.png` came from the untracked
 | | `python benchmark_mixed_rerun.py --p 0 --methods greedy local_search sa topk_degree flowscope --out results/revision/benchmark_mixed_p0.csv` | `benchmark_mixed_p0.csv` | 1220 s | (not in quick) |
 | | `python cost_model.py --sa-rerun --p0` | `cost_instances.csv`, `cost_frontier.csv`, `cost_sensitivity.csv`, `figures/revision/fig_cost_{frontier,sensitivity}{,_frozen,_p0}.{pdf,png}` | 9.1 s | (in cost) |
 | [revfigs] C7, C8, C3, C10 | `python revision_figures.py` | `figures/revision/fig2_typology`, `fig2_typology_p0_p2`, `fig3_paired_stats`, `fig4_scaling`, `fig5_sampler_diagnostics`, `fig_amlsim_generalization`, `fig_leak_rev` (Fig. 7), `fig_mixed_rev` (Fig. 8), `fig_amlsim_windows_rev` (Fig. 11), `fig_alpha_rev` (Fig. 12), `fig_k_rev` (Fig. 13) (each `.pdf` + `.png`), `revision_figures_data.csv` | 12 s | 7 s |
-| [fig1] C7, C8 | `python fig1_pipeline.py --nseeds 5` | `figures/revision/fig1_v2.{pdf,png}` (Fig. 1), `results/revision/fig1_v2_rounds.csv` (per-round statistics, SA seeds 0 to 4; seed 0 is drawn) | 48 s | 2 s |
+| [fig1] C7, C8 | `python fig1_pipeline.py --nseeds 5` | `figures/revision/fig1_v2.{pdf,png}` (legacy pipeline), `results/revision/fig1_v2_rounds.csv` (per-round statistics, SA seeds 0 to 4; seed 0 is drawn) | 48 s | 2 s |
+| | `python fig1_pipeline.py --pipeline frozen --nseeds 5` | `figures/revision/fig1_v3.{pdf,png}` (paper Fig. 1), `results/revision/fig1_v3_rounds.csv` | 50 s | 2 s |
 | [cost] C8 | `python cost_model.py --sa-rerun --figure-only fig_cost_sensitivity` | redraws `figures/revision/fig_cost_sensitivity` (Fig. 10) only, writes no CSV, checks the map against `cost_sensitivity.csv` (not a stage; the full `cost` stage draws it too) | 7 s | |
 
 Notes.
@@ -234,12 +235,13 @@ Notes.
   instances, no solve) and `results/k_sweep.csv` (Fig. 13).
 - Fig. 1 (`fig1_pipeline.py`) is not a CSV redraw: it reruns the SA
   deflation (k = 8, 4 rounds, 300 reads x 2500 sweeps, SA seed 0) on the saved
-  `data/` toy with global-max normalization (the normalization of the
-  submitted Fig. 1 and of `run.py`), epsilon = 0.05. The submitted
-  `figures/fig1_pipeline.png` had no driver and its round statistics do not
-  reproduce in the current environment; `fig1_v2` and its CSV are the
-  current-environment version. Round statistics vary with the SA seed
-  (see the CSV).
+  `data/` toy. The submitted `figures/fig1_pipeline.png` had no driver, ran SA
+  on the global-max-normalized G' (not on W~), and its round statistics do not
+  reproduce in the current environment. `fig1_v2` reruns that legacy
+  pipeline; `fig1_v3` (the paper's Fig. 1 in the revision) uses the frozen
+  preprocessing (robust normalization, epsilon = 0.05, W~ of Eq. (3) with
+  p = 2), a layout by planted typology, and draws the top 10% of W~ pairs.
+  Round statistics vary with the SA seed (see the CSVs).
 - Display names and method colours come from `labels.py` (reviewer C8):
   methods FlowScope, Top-$k$ degree, Greedy, Local search, MILP, SA;
   typologies from `topology_breakdown.TYPOLOGY_LABELS` (mixing pool,
