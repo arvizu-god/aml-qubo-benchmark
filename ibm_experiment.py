@@ -153,14 +153,22 @@ METHOD_LABELS = {"density pipeline (QUBO)": "density pipeline (SA)"}
 
 def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
                  path: str | None = None, titles: bool = True,
-                 figsize=(13, 4.8)):
+                 figsize=(13, 4.8), method_labels: dict | None = None,
+                 typology_labels: dict | None = None):
     """Two panels: matched-budget recall by method and typology, and candidate
     union recall vs alert depth. `w` needs only `.by_typology` (its keys).
-    titles=False drops the axis titles and suptitle (revision figure style)."""
+    titles=False drops the axis titles and suptitle (revision figure style).
+    method_labels / typology_labels: display-name maps (labels.py); None keeps
+    METHOD_LABELS and the key with "_" -> "-" (the default output)."""
     import matplotlib.pyplot as plt
+    mlab = METHOD_LABELS if method_labels is None else method_labels
     typs = sorted(w.by_typology.keys())
+
+    def tlab(t):
+        return (t.replace("_", "-") if typology_labels is None
+                else typology_labels.get(t, t))
     cats = ["recall_all"] + [f"recall_{t}" for t in typs]
-    catlab = ["all illicit"] + [t.replace("_", "-") for t in typs]
+    catlab = ["all illicit"] + [tlab(t) for t in typs]
 
     fig, (axL, axR) = plt.subplots(1, 2, figsize=figsize)
 
@@ -175,7 +183,7 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
         rrow = results[results["method"] == m].iloc[0]
         vals = [rrow.get(c, np.nan) for c in cats]
         axL.bar(x + j * width - 0.4 + width / 2, vals, width,
-                label=METHOD_LABELS.get(m, m), color=colors.get(m, None))
+                label=mlab.get(m, m), color=colors.get(m, None))
     axL.axhline(1.0, ls="--", c="#cc3333", lw=1, alpha=0.8)
     axL.text(-0.4, 1.02, "recall ceiling = 1.00 (survived denoise)",
              ha="left", va="bottom", fontsize=8, color="#cc3333")
@@ -194,7 +202,7 @@ def plot_results(results: pd.DataFrame, curve: pd.DataFrame, w,
              "-o", color="#2ca02c", label="all illicit")
     for t in typs:
         axR.plot(curve["accounts_in_candidates"], curve[f"union_recall_{t}"],
-                 "-o", alpha=0.7, label=t.replace("_", "-"))
+                 "-o", alpha=0.7, label=tlab(t))
     axR.set_xlabel("accounts flagged (decomposition depth)")
     axR.set_ylabel("candidate-union recall")
     axR.set_ylim(0, 1.05)

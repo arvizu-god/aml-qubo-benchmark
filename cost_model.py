@@ -70,6 +70,9 @@ Usage
     python cost_model.py --smoke                       # frozen only, quick
     python cost_model.py                               # frozen only
     python cost_model.py --sa-rerun --p0               # all three inputs (committed run)
+    python cost_model.py --sa-rerun --figure-only fig_cost_sensitivity
+                                   # redraw one figure, no CSV written; checks
+                                   # the map against cost_sensitivity.csv
 """
 from __future__ import annotations
 
@@ -81,6 +84,7 @@ import pandas as pd
 
 from seeds import TEST_SEEDS
 from stats_clustered import seed_boot_index
+from labels import METHOD_COLORS, METHOD_LABELS
 
 K = 55
 FROZEN = "results/benchmark_mixed.csv"
@@ -88,12 +92,10 @@ SA_RERUN = "results/revision/benchmark_mixed_sa_rerun.csv"
 P0 = "results/revision/benchmark_mixed_p0.csv"
 KEY = ["amount_ratio", "n_decoys", "seed", "method"]
 METHODS = ["flowscope", "greedy", "local_search", "milp", "sa", "topk_degree"]
-LABEL = {"flowscope": "FlowScope", "greedy": "Greedy",
-         "local_search": "Local search", "milp": "MILP", "sa": "SA",
-         "topk_degree": "Top-$k$ degree"}
-# fixed method -> colour map (colour follows the method in every figure variant)
-COLOR = {"flowscope": "#2a78d6", "greedy": "#eb6834", "local_search": "#1baf7a",
-         "milp": "#eda100", "sa": "#e87ba4", "topk_degree": "#6250d6"}
+# display names and the fixed method -> colour map come from labels.py (C8):
+# one name and one colour per method in every figure of the paper
+LABEL = METHOD_LABELS
+COLOR = METHOD_COLORS
 # Table 7 of the paper (m / l), the stop gate for the frozen input
 TABLE7 = {"flowscope": (21.9, 12.6), "greedy": (26.8, 6.8),
           "local_search": (26.9, 6.9), "milp": (30.1, 5.2), "sa": (30.3, 5.1),
@@ -499,11 +501,44 @@ def fig_sensitivity(info, fr_rows, outdir, stem):
                 Line2D([], [], color="black", ls="--", lw=1.0,
                        label=r"uniform cost: $c_L = c_B$"),
                 Line2D([], [], color="black", lw=2.2,
-                       label=r"paper: $c_B = 0$")]
+                       label=r"$c_{\mathrm{B}} = 0$ (Fig. 9)")]
     ax.legend(handles=handles, frameon=False, loc="upper left",
               bbox_to_anchor=(1.04, 1.0), borderaxespad=0)
     _save(fig, outdir, stem)
     plt.close(fig)
+
+
+def _figure_only(stem, infos, sens_all, res_dir, fig_dir):
+    """Redraw one figure, write no CSV. For a sensitivity figure, check that the
+    recomputed map (winner, win share) equals the committed cost_sensitivity.csv."""
+    suffix = {"rerun": "", "frozen": "_frozen", "p0": "_p0"}
+    for name, (info, fr_rows) in infos.items():
+        if stem == f"fig_cost_frontier{suffix[name]}":
+            fig_frontier(fr_rows, fig_dir, stem)
+        elif stem == f"fig_cost_sensitivity{suffix[name]}":
+            committed = res_dir / "cost_sensitivity.csv"
+            if committed.exists():
+                old = pd.read_csv(committed)
+                old = old[old["input"] == name].reset_index(drop=True)
+                new = next(s for s in sens_all if s["input"].iloc[0] == name)
+                new = new.reset_index(drop=True)
+                same = (len(old) == len(new)
+                        and np.allclose(old[["c_B", "c_L"]], new[["c_B", "c_L"]])
+                        and (old["winner"] == new["winner"]).all()
+                        and np.array_equal(old["win_share"].to_numpy(),
+                                           new["win_share"].to_numpy()))
+                print(f"map vs {committed.as_posix()} (input {name}): "
+                      f"{len(new)} grid points, winner and win_share "
+                      f"{'identical' if same else 'DIFFER'}")
+                if not same:
+                    raise SystemExit("sensitivity map changed; figure not drawn")
+            fig_sensitivity(info, fr_rows, fig_dir, stem)
+        else:
+            continue
+        print(f"redrew {fig_dir.as_posix()}/{stem}.pdf, .png (no CSV written)")
+        return
+    raise SystemExit(f"--figure-only {stem}: no such figure for inputs "
+                     f"{list(infos)}")
 
 
 # ---------------------------------------------------------------------------
@@ -520,6 +555,11 @@ def main():
     ap.add_argument("--nseeds", type=int, default=len(TEST_SEEDS))
     ap.add_argument("--smoke", action="store_true",
                     help="200 draws, step 0.1, outputs to results/revision/smoke/")
+    ap.add_argument("--figure-only", dest="figure_only", default=None,
+                    metavar="STEM",
+                    help="redraw only this figure (e.g. fig_cost_sensitivity); "
+                         "no CSV is written. A sensitivity map is compared "
+                         "with the committed cost_sensitivity.csv.")
     args = ap.parse_args()
     if args.smoke:
         args.nboot, args.nboot_sens, args.step = 200, 200, 0.1
@@ -571,6 +611,9 @@ def main():
             print(f"min win_share {sens['win_share'].min():.3f}; share of grid with "
                   f"win_share < 0.95: {(sens['win_share'] < 0.95).mean():.3f}")
 
+    if args.figure_only:
+        _figure_only(args.figure_only, infos, sens_all, res_dir, fig_dir)
+        return
     pd.concat(inst_all).to_csv(res_dir / "cost_instances.csv", index=False)
     pd.concat(fr_all).to_csv(res_dir / "cost_frontier.csv", index=False)
     pd.concat(sens_all).to_csv(res_dir / "cost_sensitivity.csv", index=False)

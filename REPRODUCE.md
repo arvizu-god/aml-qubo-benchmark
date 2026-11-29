@@ -209,7 +209,8 @@ and `figures/fig_paired_stats.png` came from the untracked
 | [cost] C4 | `python benchmark_mixed_rerun.py` | `benchmark_mixed_sa_rerun.csv` | 1286 s | 35 s |
 | | `python benchmark_mixed_rerun.py --p 0 --methods greedy local_search sa topk_degree flowscope --out results/revision/benchmark_mixed_p0.csv` | `benchmark_mixed_p0.csv` | 1220 s | (not in quick) |
 | | `python cost_model.py --sa-rerun --p0` | `cost_instances.csv`, `cost_frontier.csv`, `cost_sensitivity.csv`, `figures/revision/fig_cost_{frontier,sensitivity}{,_frozen,_p0}.{pdf,png}` | 9.1 s | (in cost) |
-| [revfigs] C7, C8, C3, C10 | `python revision_figures.py` | `figures/revision/fig2_typology`, `fig2_typology_p0_p2`, `fig3_paired_stats`, `fig4_scaling`, `fig5_sampler_diagnostics`, `fig_amlsim_generalization` (each `.pdf` + `.png`), `revision_figures_data.csv` | 6.6 s | 4 s |
+| [revfigs] C7, C8, C3, C10 | `python revision_figures.py` | `figures/revision/fig2_typology`, `fig2_typology_p0_p2`, `fig3_paired_stats`, `fig4_scaling`, `fig5_sampler_diagnostics`, `fig_amlsim_generalization`, `fig_leak_rev` (Fig. 7), `fig_mixed_rev` (Fig. 8), `fig_amlsim_windows_rev` (Fig. 11), `fig_alpha_rev` (Fig. 12), `fig_k_rev` (Fig. 13) (each `.pdf` + `.png`), `revision_figures_data.csv` | 12 s | 7 s |
+| [cost] C8 | `python cost_model.py --sa-rerun --figure-only fig_cost_sensitivity` | redraws `figures/revision/fig_cost_sensitivity` (Fig. 10) only, writes no CSV, checks the map against `cost_sensitivity.csv` (not a stage; the full `cost` stage draws it too) | 7 s | |
 
 Notes.
 
@@ -225,12 +226,21 @@ Notes.
   `results/topology_breakdown.csv` and
   `results/revision/ablation_preprocessing_summary.csv` (Fig. 2),
   `results/revision/paired_stats_clustered.csv` (Fig. 3),
-  `ibm_results/ibm_results.csv` and `ibm_candidate_recall.csv` (AMLSim figure).
-- Display names: typologies use `topology_breakdown.TYPOLOGY_LABELS` (mixing
-  pool, scatter-gather chain, smurf fan, long cycle, legitimate dense
-  community); the AMLSim figure shows "density pipeline (SA)". CSV keys and
-  columns are unchanged (the `method` key in `ibm_results*.csv` stays
-  "density pipeline (QUBO)").
+  `ibm_results/ibm_results.csv` and `ibm_candidate_recall.csv` (AMLSim figure),
+  `results/epsilon_sweep.csv` (Fig. 7), `results/benchmark_mixed.csv` (Fig. 8),
+  `results/ibm_results_multiwindow.csv` (Fig. 11), `results/alpha_sweep.csv`
+  (Fig. 12; the alpha = N marker is recomputed by building the 20 sweep
+  instances, no solve) and `results/k_sweep.csv` (Fig. 13).
+- Display names and method colours come from `labels.py` (reviewer C8):
+  methods FlowScope, Top-$k$ degree, Greedy, Local search, MILP, SA;
+  typologies from `topology_breakdown.TYPOLOGY_LABELS` (mixing pool,
+  scatter-gather chain, smurf fan, long cycle, legitimate dense community)
+  plus honest background; AMLSim methods density pipeline (SA), Top-$k$
+  degree, FlowScope deflation; AMLSim typologies AMLSim cycle, AMLSim fan-in.
+  `revision_figures.py` and `cost_model.py` import them. CSV keys and columns
+  are unchanged (the `method` key in `ibm_results*.csv` stays
+  "density pipeline (QUBO)", the Top-$k$ degree control stays
+  "weighted-degree (control)").
 
 Smoke commands (the quick stage runs these):
 
@@ -251,7 +261,9 @@ python revision_figures.py --smoke
 ## Known gaps (tracked for the journal release)
 
 `figures/fig_epsilon_leak.png` has no standalone regeneration script and
-ships as a frozen artifact only. The pipeline schematics `fig1_pipeline.png` /
+ships as a frozen artifact only; its revision redraw is
+`figures/revision/fig_leak_rev` (`revision_figures.fig_leak`, section 12). The
+pipeline schematics `fig1_pipeline.png` /
 `fig2_methods.png` are produced by the plotting functions in `figures.py` but
 lack a driver script. `figures/fig_paired_stats.png` is superseded by
 `figures/revision/fig3_paired_stats` (section 12).

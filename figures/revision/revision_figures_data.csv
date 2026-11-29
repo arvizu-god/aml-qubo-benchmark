@@ -235,9 +235,355 @@ fig5_sampler_diagnostics,n_distinct_elite,dwave_random,80,0.0,,,,
 fig_amlsim_generalization,left,density pipeline (SA),recall_all,0.086,,,600.0,csv method key: density pipeline (QUBO)
 fig_amlsim_generalization,left,density pipeline (SA),recall_cycle,0.107,,,600.0,csv method key: density pipeline (QUBO)
 fig_amlsim_generalization,left,density pipeline (SA),recall_fan_in,0.042,,,600.0,csv method key: density pipeline (QUBO)
-fig_amlsim_generalization,left,weighted-degree (control),recall_all,0.212,,,600.0,csv method key: weighted-degree (control)
-fig_amlsim_generalization,left,weighted-degree (control),recall_cycle,0.184,,,600.0,csv method key: weighted-degree (control)
-fig_amlsim_generalization,left,weighted-degree (control),recall_fan_in,0.271,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,Top-$k$ degree,recall_all,0.212,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,Top-$k$ degree,recall_cycle,0.184,,,600.0,csv method key: weighted-degree (control)
+fig_amlsim_generalization,left,Top-$k$ degree,recall_fan_in,0.271,,,600.0,csv method key: weighted-degree (control)
 fig_amlsim_generalization,left,FlowScope deflation,recall_all,0.086,,,600.0,csv method key: FlowScope deflation
 fig_amlsim_generalization,left,FlowScope deflation,recall_cycle,0.097,,,600.0,csv method key: FlowScope deflation
 fig_amlsim_generalization,left,FlowScope deflation,recall_fan_in,0.062,,,600.0,csv method key: FlowScope deflation
+fig_leak,a_recall,global_max/topk_degree,0.0,0.5005555555555555,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/topk_degree,0.01,0.5016666666666667,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/topk_degree,0.02,0.5083333333333333,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/topk_degree,0.05,0.5316666666666666,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/topk_degree,0.1,0.5761111111111111,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/topk_degree,0.2,0.5922222222222222,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.0,0.487962962962963,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.01,0.4957407407407407,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.02,0.48944444444444446,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.05,0.5185185185185185,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.1,0.562037037037037,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/sa,0.2,0.5701851851851851,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.0,0.5511111111111112,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.01,0.5549999999999999,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.02,0.5477777777777778,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.05,0.5577777777777778,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.1,0.5983333333333333,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,global_max/milp,0.2,0.6016666666666667,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.0,0.3944444444444445,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.01,0.3944444444444445,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.02,0.3944444444444445,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.05,0.3944444444444445,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.1,0.3944444444444445,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/topk_degree,0.2,0.3961111111111111,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.0,0.40611111111111114,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.01,0.4066666666666666,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.02,0.4066666666666666,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.05,0.40796296296296297,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.1,0.40703703703703703,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/sa,0.2,0.4014814814814815,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.0,0.4261111111111111,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.01,0.4266666666666667,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.02,0.42388888888888887,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.05,0.4261111111111111,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.1,0.4255555555555555,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,a_recall,robust/milp,0.2,0.42833333333333334,,,60.0,mean over 3 cells x 20 seeds
+fig_leak,b_edges,global_max/gp_edges,0.0,4648.4,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.0,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,global_max/gp_edges,0.01,4468.666666666667,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.01,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,global_max/gp_edges,0.02,4083.7833333333333,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.02,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,global_max/gp_edges,0.05,2979.366666666667,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.05,0.9947619047619047,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,global_max/gp_edges,0.1,1999.7,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.1,0.7609523809523809,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,global_max/gp_edges,0.2,852.1,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,global_max/honest_surv_frac,0.2,0.6761904761904761,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.0,4648.4,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.0,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.01,4648.283333333334,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.01,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.02,4648.15,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.02,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.05,4647.766666666666,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.05,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.1,4646.883333333333,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.1,1.0,,,60.0,mean honest-background survival fraction
+fig_leak,b_edges,robust/gp_edges,0.2,4603.6,,,60.0,mean G' edge count over 60 instances
+fig_leak,b_survival,robust/honest_surv_frac,0.2,1.0,,,60.0,mean honest-background survival fraction
+fig_mixed,n_decoys=2,topk_degree,1.0,0.36,0.33545454545454545,0.3845454545454546,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,topk_degree,2.0,0.4027272727272727,0.38,0.4254545454545454,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,topk_degree,4.0,0.4354545454545454,0.4209090909090909,0.45090909090909087,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,topk_degree,8.0,0.48545454545454547,0.4663636363636364,0.5036363636363637,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,greedy,1.0,0.43545454545454537,0.4154545454545454,0.45545454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,greedy,2.0,0.47545454545454546,0.45545454545454545,0.4945454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,greedy,4.0,0.5390909090909092,0.5227272727272727,0.5572727272727274,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,greedy,8.0,0.6063636363636362,0.5881818181818181,0.6254545454545453,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,local_search,1.0,0.43636363636363634,0.4163636363636363,0.45636363636363636,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,local_search,2.0,0.4745454545454545,0.4545454545454546,0.49363636363636365,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,local_search,4.0,0.5372727272727273,0.52,0.5563636363636364,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,local_search,8.0,0.6018181818181818,0.5845454545454544,0.6199999999999999,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,milp,1.0,0.38818181818181813,0.3672727272727273,0.40909090909090917,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,milp,2.0,0.42000000000000004,0.3972727272727273,0.44363636363636366,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,milp,4.0,0.48454545454545467,0.4600000000000001,0.509090909090909,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,milp,8.0,0.53,0.5054545454545455,0.5527272727272728,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,sa,1.0,0.3751515151515151,0.36,0.39090909090909093,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,sa,2.0,0.4245454545454546,0.4060606060606061,0.443030303030303,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,sa,4.0,0.4703030303030302,0.4557575757575757,0.48484848484848486,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,sa,8.0,0.5203030303030303,0.5063636363636361,0.5345454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,flowscope,1.0,0.5118181818181817,0.48636363636363644,0.5354545454545454,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,flowscope,2.0,0.5909090909090908,0.5727272727272726,0.61,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,flowscope,4.0,0.6736363636363636,0.6536363636363636,0.6927272727272727,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=2,flowscope,8.0,0.7318181818181817,0.7163636363636363,0.7472727272727272,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,topk_degree,1.0,0.3936363636363637,0.36818181818181817,0.4190909090909091,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,topk_degree,2.0,0.4172727272727273,0.3927272727272727,0.4445454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,topk_degree,4.0,0.45545454545454545,0.4336363636363636,0.4781818181818182,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,topk_degree,8.0,0.4945454545454545,0.4699999999999999,0.5199999999999999,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,greedy,1.0,0.4245454545454546,0.39545454545454545,0.45181818181818184,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,greedy,2.0,0.4745454545454545,0.4463636363636363,0.5036363636363637,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,greedy,4.0,0.5363636363636364,0.5063636363636363,0.5645454545454547,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,greedy,8.0,0.6045454545454544,0.5772727272727273,0.6290909090909091,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,local_search,1.0,0.4290909090909091,0.40181818181818185,0.45545454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,local_search,2.0,0.47636363636363627,0.4490909090909091,0.5036363636363635,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,local_search,4.0,0.5318181818181819,0.5027272727272727,0.5599999999999999,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,local_search,8.0,0.6009090909090907,0.5736363636363636,0.6254545454545455,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,milp,1.0,0.38363636363636366,0.3572727272727273,0.41,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,milp,2.0,0.41909090909090907,0.3936363636363636,0.4445454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,milp,4.0,0.4872727272727272,0.4663636363636363,0.509090909090909,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,milp,8.0,0.5145454545454545,0.49363636363636354,0.5381818181818182,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,sa,1.0,0.3939393939393939,0.3766666666666666,0.41181818181818175,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,sa,2.0,0.42666666666666664,0.40969696969696967,0.4463636363636363,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,sa,4.0,0.4748484848484849,0.4569696969696969,0.49212121212121207,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,sa,8.0,0.5127272727272727,0.496962121212121,0.5284848484848484,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,flowscope,1.0,0.4672727272727273,0.44545454545454544,0.48818181818181816,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,flowscope,2.0,0.5572727272727274,0.5409090909090909,0.5745454545454545,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,flowscope,4.0,0.62,0.6009090909090908,0.6372727272727273,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_mixed,n_decoys=3,flowscope,8.0,0.6645454545454544,0.6499999999999999,0.6763636363636364,20.0,"seed-clustered 95% CI, 20 seeds, 10000 draws"
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,5,0.0417,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,15,0.0471,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,25,0.0513,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,35,0.0417,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,45,0.053,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth20,mean,0.04696,0.0417,0.053,5.0,"mean, min-max over windows"
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,5,0.125,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,15,0.1059,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,25,0.0855,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,35,0.1458,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,45,0.1589,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth20,mean,0.12422000000000002,0.0855,0.1589,5.0,"mean, min-max over windows"
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,5,0.0625,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,15,0.0353,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,25,0.0342,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,35,0.0417,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,45,0.0464,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth20,mean,0.044020000000000004,0.0342,0.0625,5.0,"mean, min-max over windows"
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,5,0.1181,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,15,0.0824,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,25,0.0598,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,35,0.0972,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,45,0.0861,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,density pipeline (QUBO)|depth40,mean,0.08872000000000001,0.0598,0.1181,5.0,"mean, min-max over windows"
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,5,0.1944,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,15,0.1882,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,25,0.1453,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,35,0.2361,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,45,0.2119,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,weighted-degree (control)|depth40,mean,0.19518,0.1453,0.2361,5.0,"mean, min-max over windows"
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,5,0.0972,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,15,0.0588,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,25,0.0598,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,35,0.0972,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,45,0.0861,,,,per-window point (x = t_start)
+fig_amlsim_windows,recall_all,FlowScope deflation|depth40,mean,0.07982,0.0588,0.0972,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,5,0.0862,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,15,0.1034,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,25,0.1034,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,35,0.0808,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,45,0.1062,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth20,mean,0.096,0.0808,0.1062,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,5,0.2241,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,15,0.2241,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,25,0.1494,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,35,0.3232,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,45,0.3186,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth20,mean,0.24788000000000002,0.1494,0.3232,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,5,0.1379,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,15,0.0517,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,25,0.0805,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,35,0.0707,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,45,0.1062,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth20,mean,0.08940000000000001,0.0517,0.1379,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,5,0.2069,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,15,0.1897,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,25,0.1264,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,35,0.1515,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,45,0.1681,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,density pipeline (QUBO)|depth40,mean,0.16852,0.1264,0.2069,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,5,0.3534,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,15,0.3448,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,25,0.2529,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,35,0.4545,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,45,0.3894,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,weighted-degree (control)|depth40,mean,0.359,0.2529,0.4545,5.0,"mean, min-max over windows"
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,5,0.1983,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,15,0.1207,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,25,0.1609,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,35,0.1717,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,45,0.1593,,,,per-window point (x = t_start)
+fig_amlsim_windows,tx_cov_any,FlowScope deflation|depth40,mean,0.16218,0.1207,0.1983,5.0,"mean, min-max over windows"
+fig_alpha,main,recall,0.1,0.4800000000000001,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,0.1,0.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,0.25,0.44666666666666666,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,0.25,0.35,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,0.5,0.4216666666666667,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,0.5,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,1.0,0.36500000000000005,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,1.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,2.0,0.37499999999999994,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,2.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,4.0,0.3516666666666666,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,4.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,8.0,0.3533333333333332,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,8.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,16.0,0.385,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,16.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,32.0,0.32666666666666666,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,32.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,recall,64.0,0.3416666666666667,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,feasible_rate,64.0,1.0,,,20.0,"SA, 20 test seeds"
+fig_alpha,main,marker_calibrated_alpha,1.0,,,,,mean calibrated alpha 10.357017
+fig_alpha,main,marker_alpha_eq_N,9.867480250116873,,,,,"mean of N / calibrated alpha over 20 instances (rebuilt, no solve)"
+fig_k,recall|r1_d0.1_k1,topk_degree,0.5,0.16166666666666668,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,topk_degree,0.75,0.25166666666666665,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,topk_degree,1.0,0.31666666666666665,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,topk_degree,1.25,0.41833333333333333,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,topk_degree,1.5,0.5016666666666667,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,topk_degree,2.0,0.6966666666666667,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,0.5,0.21666666666666665,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,0.75,0.315,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,1.0,0.4116666666666666,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,1.25,0.515,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,1.5,0.5916666666666666,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,greedy,2.0,0.7583333333333333,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,0.5,0.17833333333333334,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,0.75,0.24666666666666667,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,1.0,0.345,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,1.25,0.45,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,1.5,0.5083333333333333,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,milp,2.0,0.71,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,0.5,0.17222222222222222,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,0.75,0.25166666666666665,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,1.0,0.3388888888888889,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,1.25,0.41833333333333333,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,1.5,0.5044444444444445,,,20.0,mean over seeds
+fig_k,recall|r1_d0.1_k1,sa,2.0,0.6599999999999999,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,0.5,0.32333333333333336,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,0.75,0.3282608695652174,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,1.0,0.31666666666666665,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,1.25,0.3302631578947368,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,1.5,0.33444444444444443,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,topk_degree,2.0,0.34833333333333333,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,0.5,0.4333333333333333,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,0.75,0.4108695652173913,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,1.0,0.4116666666666666,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,1.25,0.40657894736842104,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,1.5,0.3944444444444445,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,greedy,2.0,0.37916666666666665,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,0.5,0.3566666666666667,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,0.75,0.32173913043478264,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,1.0,0.345,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,1.25,0.35526315789473684,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,1.5,0.3388888888888889,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,milp,2.0,0.355,,,20.0,mean over seeds
+fig_k,precision|r1_d0.1_k1,sa,0.5,0.36,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r1_d0.1_k1,sa,0.75,0.33043478260869563,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r1_d0.1_k1,sa,1.0,0.33333333333333337,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r1_d0.1_k1,sa,1.25,0.3289473684210526,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r1_d0.1_k1,sa,1.5,0.32999999999999996,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r1_d0.1_k1,sa,2.0,0.3383333333333333,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,recall|r2_d0.1_k1,topk_degree,0.5,0.215,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,topk_degree,0.75,0.3,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,topk_degree,1.0,0.37666666666666665,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,topk_degree,1.25,0.45666666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,topk_degree,1.5,0.5516666666666666,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,topk_degree,2.0,0.7466666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,0.5,0.30166666666666664,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,0.75,0.3983333333333333,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,1.0,0.485,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,1.25,0.5716666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,1.5,0.6583333333333333,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,greedy,2.0,0.8016666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,0.5,0.205,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,0.75,0.32333333333333336,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,1.0,0.3716666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,1.25,0.4916666666666667,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,1.5,0.5616666666666666,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,milp,2.0,0.7533333333333333,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,0.5,0.19833333333333333,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,0.75,0.29277777777777775,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,1.0,0.36833333333333335,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,1.25,0.4683333333333334,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,1.5,0.5472222222222223,,,20.0,mean over seeds
+fig_k,recall|r2_d0.1_k1,sa,2.0,0.6983333333333334,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,0.5,0.43,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,0.75,0.391304347826087,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,1.0,0.37666666666666665,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,1.25,0.3605263157894737,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,1.5,0.36777777777777776,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,topk_degree,2.0,0.37333333333333335,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,0.5,0.6033333333333333,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,0.75,0.5195652173913043,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,1.0,0.485,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,1.25,0.4513157894736842,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,1.5,0.43888888888888894,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,greedy,2.0,0.4008333333333334,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,0.5,0.41,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,0.75,0.4217391304347826,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,1.0,0.3716666666666667,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,1.25,0.3881578947368421,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,1.5,0.37444444444444447,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,milp,2.0,0.37666666666666665,,,20.0,mean over seeds
+fig_k,precision|r2_d0.1_k1,sa,0.5,0.37333333333333335,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r2_d0.1_k1,sa,0.75,0.3869565217391305,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r2_d0.1_k1,sa,1.0,0.355,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r2_d0.1_k1,sa,1.25,0.3815789473684211,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r2_d0.1_k1,sa,1.5,0.3611111111111111,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r2_d0.1_k1,sa,2.0,0.3441666666666666,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,recall|r8_d0.1_k1,topk_degree,0.5,0.33999999999999997,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,topk_degree,0.75,0.43,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,topk_degree,1.0,0.49000000000000005,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,topk_degree,1.25,0.61,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,topk_degree,1.5,0.715,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,topk_degree,2.0,0.8949999999999999,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,0.5,0.4583333333333333,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,0.75,0.5866666666666667,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,1.0,0.6699999999999999,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,1.25,0.7433333333333334,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,1.5,0.8016666666666667,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,greedy,2.0,0.9099999999999999,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,0.5,0.315,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,0.75,0.44333333333333336,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,1.0,0.5616666666666666,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,1.25,0.6799999999999999,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,1.5,0.7516666666666667,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,milp,2.0,0.8933333333333333,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,0.5,0.2777777777777778,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,0.75,0.4094444444444444,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,1.0,0.5166666666666667,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,1.25,0.5983333333333334,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,1.5,0.6694444444444444,,,20.0,mean over seeds
+fig_k,recall|r8_d0.1_k1,sa,2.0,0.7983333333333333,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,0.5,0.6799999999999999,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,0.75,0.5608695652173913,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,1.0,0.49000000000000005,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,1.25,0.48157894736842105,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,1.5,0.4766666666666667,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,topk_degree,2.0,0.44749999999999995,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,0.5,0.9166666666666666,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,0.75,0.7652173913043478,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,1.0,0.6699999999999999,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,1.25,0.5868421052631578,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,1.5,0.5344444444444444,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,greedy,2.0,0.45499999999999996,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,0.5,0.63,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,0.75,0.5782608695652174,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,1.0,0.5616666666666666,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,1.25,0.5368421052631579,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,1.5,0.5011111111111111,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,milp,2.0,0.44666666666666666,,,20.0,mean over seeds
+fig_k,precision|r8_d0.1_k1,sa,0.5,0.5900000000000001,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r8_d0.1_k1,sa,0.75,0.5239130434782608,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r8_d0.1_k1,sa,1.0,0.485,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r8_d0.1_k1,sa,1.25,0.475,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r8_d0.1_k1,sa,1.5,0.44333333333333336,,,20.0,mean over seeds; sa precision = last repeat (F4)
+fig_k,precision|r8_d0.1_k1,sa,2.0,0.3983333333333333,,,20.0,mean over seeds; sa precision = last repeat (F4)

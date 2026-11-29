@@ -33,7 +33,9 @@ figures/revision/, never in the frozen results/ or figures/ files):
     exacttypo  C1, C2  exact-optimum study by typology (+ summary tables)
     cost       C4  mixed-family reruns (sa at p = 2, five methods at p = 0),
                cost model, frontier, sensitivity
-    revfigs    C7, C8, C3, C10  revision figures 2 to 5 + AMLSim relabel
+    revfigs    C7, C8, C3, C10  revision figures 2 to 5, AMLSim relabel, and the
+               remaining figures with the labels.py names (preprocessing leak,
+               mixed family, AMLSim windows, alpha, k sweep); CSVs only
 
 Modes
 -----
@@ -248,6 +250,9 @@ def _stages():
                   # results/benchmark_mixed.csv in the sandbox
                   [PY, "cost_model.py", "--smoke", "--nseeds", "2"]]
 
+    # revision_figures.py also draws fig_leak_rev, fig_mixed_rev,
+    # fig_amlsim_windows_rev, fig_alpha_rev and fig_k_rev (paper Figs. 7, 8, 11,
+    # 12, 13) from the frozen sweep CSVs; the cost stage draws Fig. 10.
     rfig_full = [[PY, "revision_figures.py"]]
     rfig_quick = [[PY, "revision_figures.py", "--smoke"]]
 
@@ -301,7 +306,7 @@ def _stages():
          etypo_full, etypo_quick, {}),
         ("cost",       "C4 mixed reruns + cost model",
          cost_full, cost_quick, {}),
-        ("revfigs",    "C7/C8 revision figures 2-5 + AMLSim relabel",
+        ("revfigs",    "C7/C8 revision figures 2-5, 7, 8, 11-13 + AMLSim relabel",
          rfig_full, rfig_quick, {}),
     ]
 
