@@ -1,19 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this code or the benchmark data, please cite the paper."
-title: "Objective Mismatch and Preprocessing Leakage in Flow-Aware Densest-k-Subgraph QUBO Methods for AML Screening -- replication package"
+title: "Objective Mismatch Limits Densest-Subgraph Detection of Money-Laundering Typologies -- replication package"
 authors:
   - family-names: "Arvizu-Velazquez"
     given-names: "A. A."
-version: "1.0.0"
-date-released: "2026-07-11"
+version: "1.1.0"
+date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/arvizu-god/aml-qubo-benchmark"
-# doi: 10.5281/zenodo.21312888
+# concept DOI (all versions): 10.5281/zenodo.21312888 -- verify on Zenodo
+# v1.0.0 (submitted version): 10.5281/zenodo.21312889
 preferred-citation:
   type: article
-  title: "Objective Mismatch and Preprocessing Leakage in Flow-Aware Densest-k-Subgraph QUBO Methods for AML Screening"
+  title: "Objective Mismatch Limits Densest-Subgraph Detection of Money-Laundering Typologies"
   authors:
     - family-names: "Arvizu-Velazquez"
       given-names: "A. A."
   year: 2026
-  # arXiv id and journal reference to be filled at submission
