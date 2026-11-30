@@ -77,7 +77,8 @@ instance and no certified optimality gap can be reported.
 See `CITATION.cff`. Each release is archived on Zenodo; the DOI of a release
 is shown on its Zenodo record. All versions:
 https://doi.org/10.5281/zenodo.21312888 (v1.0.0: 10.5281/zenodo.21312889;
-v1.1.0: 10.5281/zenodo.21332538).
+v1.1.0: 10.5281/zenodo.21332538; v1.2.0, revised manuscript:
+10.5281/zenodo.24667164).
 
 ## License
 

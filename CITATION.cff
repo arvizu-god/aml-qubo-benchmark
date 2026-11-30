@@ -8,9 +8,10 @@ version: "1.2.0"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/arvizu-god/aml-qubo-benchmark"
-# concept DOI (all versions): 10.5281/zenodo.21312888
+doi: 10.5281/zenodo.21312888   # concept DOI, all versions
 # v1.0.0: 10.5281/zenodo.21312889
 # v1.1.0 (results of the submitted manuscript): 10.5281/zenodo.21332538
+# v1.2.0 (revised manuscript): 10.5281/zenodo.24667164
 preferred-citation:
   type: article
   title: "Objective Mismatch Limits Densest-Subgraph Detection of Money-Laundering Typologies"

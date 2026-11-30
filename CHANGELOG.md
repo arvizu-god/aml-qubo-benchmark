@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.0 (2026-11-29): revised manuscript
+## v1.2.0 (2026-11-29), DOI 10.5281/zenodo.24667164: revised manuscript
 
 Code and results behind the revised manuscript "Objective Mismatch Limits
 Densest-Subgraph Detection of Money-Laundering Typologies". The v1.0.0 result
