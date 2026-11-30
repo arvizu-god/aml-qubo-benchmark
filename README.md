@@ -12,10 +12,10 @@ the mixing-pool blind spot to the directionality reweighting. A global-maximum
 normalization before pruning inflates apparent recall; the frozen pipeline uses
 a robust normalization instead.
 
-Version 1.1.0 holds the code and results of the revised manuscript; see
-`CHANGELOG.md`. The v1.0.0 result files in `results/` and `figures/` are
-unchanged, and every revision output is in `results/revision/` and
-`figures/revision/`.
+Version 1.2.0 holds the code and results of the revised manuscript; see
+`CHANGELOG.md`. The result files of v1.1.0, the version behind the submitted
+manuscript, are unchanged in `results/` and `figures/`, and every revision
+output is in `results/revision/` and `figures/revision/`.
 
 ## Quick start
 
@@ -41,7 +41,7 @@ instance and no certified optimality gap can be reported.
 | `figures/` | Frozen figures as cited by the manuscript. |
 | `ibm/` | Placeholder only. The IBM AMLSim CSVs are **not redistributed**; see `ibm/README.md` to regenerate them. |
 | `ibm_results/` | Derived aggregate tables and the figure for the AMLSim generalization test. |
-| `results/revision/`, `figures/revision/` | Outputs of the revision (v1.1.0). `results/revision/REVISION_RESULTS.md` maps every number added in the revision to its file, column and filter. |
+| `results/revision/`, `figures/revision/` | Outputs of the revision (v1.2.0). `results/revision/REVISION_RESULTS.md` maps every number added in the revision to its file, column and filter. |
 | `REPRODUCE.md` | Artifact-by-artifact regeneration commands (what `reproduce_all.py` runs). |
 | `IBM_REPRODUCE.md`, `PIPELINE_REPRODUCE.md` | Details for the AMLSim experiment and the decomposition/alert pipeline. |
 
@@ -75,7 +75,9 @@ instance and no certified optimality gap can be reported.
 ## Citing
 
 See `CITATION.cff`. Each release is archived on Zenodo; the DOI of a release
-is shown on its Zenodo record (v1.0.0: https://doi.org/10.5281/zenodo.21312889).
+is shown on its Zenodo record. All versions:
+https://doi.org/10.5281/zenodo.21312888 (v1.0.0: 10.5281/zenodo.21312889;
+v1.1.0: 10.5281/zenodo.21332538).
 
 ## License
 

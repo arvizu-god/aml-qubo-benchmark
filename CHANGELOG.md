@@ -1,10 +1,10 @@
 # Changelog
 
-## v1.1.0 (2026-11-29): revised manuscript
+## v1.2.0 (2026-11-29): revised manuscript
 
 Code and results behind the revised manuscript "Objective Mismatch Limits
 Densest-Subgraph Detection of Money-Laundering Typologies". The v1.0.0 result
-files in `results/` and `figures/` are unchanged; every new output is in
+files of v1.1.0 in `results/` and `figures/` are unchanged; every new output is in
 `results/revision/` and `figures/revision/`. `results/revision/REVISION_RESULTS.md`
 gives, for every number added in the revision, the file, column, filter and value.
 `REPRODUCE.md` section 12 lists the new stages of `reproduce_all.py`.
@@ -42,3 +42,14 @@ Figures
 
 - All figures redrawn with one name per method and typology (`labels.py`):
   `revision_figures.py`, `fig1_pipeline.py`, `supp_figures.py`.
+
+## v1.1.0 (2026-07-13), DOI 10.5281/zenodo.21332538
+
+Decomposition ablation, anomaly p-sweep and multi-window IBM AMLSim
+experiment; frozen result files and public figures refreshed. These are the
+result files of the submitted manuscript. (After this tag, commit c011086 only
+removed a local plotting script from the public tree.)
+
+## v1.0.0 (2026-07-11), DOI 10.5281/zenodo.21312889
+
+First public replication package.

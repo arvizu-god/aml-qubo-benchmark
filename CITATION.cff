@@ -4,12 +4,13 @@ title: "Objective Mismatch Limits Densest-Subgraph Detection of Money-Laundering
 authors:
   - family-names: "Arvizu-Velazquez"
     given-names: "A. A."
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/arvizu-god/aml-qubo-benchmark"
-# concept DOI (all versions): 10.5281/zenodo.21312888 -- verify on Zenodo
-# v1.0.0 (submitted version): 10.5281/zenodo.21312889
+# concept DOI (all versions): 10.5281/zenodo.21312888
+# v1.0.0: 10.5281/zenodo.21312889
+# v1.1.0 (results of the submitted manuscript): 10.5281/zenodo.21332538
 preferred-citation:
   type: article
   title: "Objective Mismatch Limits Densest-Subgraph Detection of Money-Laundering Typologies"
