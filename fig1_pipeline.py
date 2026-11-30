@@ -66,6 +66,7 @@ K, ROUNDS, EPS, NOISE_FRAC = 8, 4, 0.05, 0.05
 WIDTH = 6.85
 TYPO_ORDER = ["mixing_pool", "scatter_gather", "smurf_fan", "long_cycle", "honest"]
 NODE_BLUE = "#7aa6c2"
+FP_COLOR = "#222222"   # false positive in (d)-(h); not a typology colour
 
 
 def run_rounds(toy, W, reads, sweeps, sa_seed):
@@ -129,6 +130,9 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem,
     from matplotlib.patches import Patch
     from cost_model import _style
     from figures import DET, PATTERN_COLORS, shared_layout
+    # False positives get their own colour: figures.DET["fp"] is the same red
+    # as the scatter-gather chain in PATTERN_COLORS (C8 review of Fig. 1).
+    dcol = {**DET, "fp": FP_COLOR}
     plt = _style()
     pos = shared_layout(toy, Gp, 0) if layout == "spring" else typology_layout(toy)
     nodes = list(range(toy.params.N))
@@ -144,11 +148,11 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem,
         out = {}
         for v in nodes:
             if v in S:
-                out[v] = DET["tp"] if v in ill else DET["fp"]
+                out[v] = dcol["tp"] if v in ill else dcol["fp"]
             elif show_missed and v in ill:
-                out[v] = DET["missed"]
+                out[v] = dcol["missed"]
             else:
-                out[v] = DET["ignored"]
+                out[v] = dcol["ignored"]
         return out
 
     def detection(ax, S, show_missed):
@@ -158,7 +162,7 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem,
             inner = []          # (h): no internal-pair highlight on the union
         if inner:
             nx.draw_networkx_edges(G=Gp, ax=ax, pos=pos, edgelist=inner,
-                                   edge_color=DET["tp"], width=0.8, alpha=0.7)
+                                   edge_color=dcol["tp"], width=0.8, alpha=0.7)
         nodes_(ax, det_colors(S, show_missed))
 
     fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 3.95))
@@ -190,10 +194,10 @@ def draw(toy, G, Gp, tagged, union, floor, outdir, stem,
         a.axis("off")
     typo = [Patch(fc=PATTERN_COLORS[t], ec="#444", lw=0.3, label=TYPOLOGY_LABELS[t])
             for t in TYPO_ORDER]
-    det = [Patch(fc=DET["tp"], ec="#444", lw=0.3, label="true positive"),
-           Patch(fc=DET["missed"], ec="#444", lw=0.3, label="missed (illicit)"),
-           Patch(fc=DET["fp"], ec="#444", lw=0.3, label="false positive"),
-           Patch(fc=DET["ignored"], ec="#444", lw=0.3, label="not flagged")]
+    det = [Patch(fc=dcol["tp"], ec="#444", lw=0.3, label="true positive"),
+           Patch(fc=dcol["missed"], ec="#444", lw=0.3, label="missed (illicit)"),
+           Patch(fc=dcol["fp"], ec="#444", lw=0.3, label="false positive"),
+           Patch(fc=dcol["ignored"], ec="#444", lw=0.3, label="not flagged")]
     kw = dict(frameon=False, fontsize=7, handlelength=1.1, handletextpad=0.4,
               columnspacing=0.9)
     fig.legend(handles=typo, loc="lower center", bbox_to_anchor=(0.5, 0.045),
